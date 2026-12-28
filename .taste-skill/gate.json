@@ -1,0 +1,68 @@
+{
+ "start": "2026-12-28T09:07:25.416Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-28T10:16:34.334Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\Users\\jeedi\\Downloads\\LMS Portal",
+  "kind": "software",
+  "start": "2026-12-28T09:07:25.416Z",
+  "by": "start.mjs",
+  "url": "http://localhost:5173/",
+  "category": "technology training institute",
+  "primary": "Explore programmes"
+ },
+ "manual": true,
+ "fp": "a26459ea35674bf1",
+ "page": "http://localhost:5173/",
+ "found": {
+  "fails": [],
+  "warns": [
+   {
+    "check": "copy-eyebrows",
+    "msg": "5 eyebrow or kicker labels",
+    "fix": "one or two a page; a heading that names the thing needs no label over it (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   },
+   {
+    "check": "copy-rhythm",
+    "msg": "every sentence about 13 words long (spread 3.7)",
+    "fix": "let length follow meaning: one sentence a section may run long (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [
+   "consistency.mjs timed out",
+   "check.mjs timed out"
+  ],
+  "seconds": {
+   "consistency": 443,
+   "layout": 205
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 2,
+ "note": "consistency.mjs timed out; check.mjs timed out",
+ "at": "2026-12-28T10:16:34.465Z"
+}

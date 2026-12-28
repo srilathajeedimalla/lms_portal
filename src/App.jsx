@@ -1,0 +1,611 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Bell,
+  BookOpen,
+  BrainCircuit,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  CirclePlay,
+  ClipboardCheck,
+  Clock3,
+  Cloud,
+  Code2,
+  FileText,
+  LayoutDashboard,
+  Menu,
+  Play,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react'
+
+
+
+const currentYear = new Date().getFullYear()
+const lessonVideo = 'https://videos.pexels.com/video-files/3209298/3209298-hd_1920_1080_25fps.mp4'
+
+const navigation = [
+  ['Discover', '#courses'],
+  ['My learning', '#portal'],
+  ['How it works', '#how-it-works'],
+]
+
+const dashboardTabs = [
+  { label: 'Overview', icon: LayoutDashboard },
+  { label: 'My courses', icon: BookOpen },
+  { label: 'Assessments', icon: ClipboardCheck },
+]
+
+const dashboardViews = {
+  Overview: {
+    welcome: 'Good morning, Alex',
+    subtitle: 'Pick up right where you left off.',
+    course: 'Full-stack development',
+    progress: '68%',
+    lesson: 'Building your first API',
+    note: 'Up next · Lesson 08',
+  },
+  'My courses': {
+    welcome: 'Your learning space',
+    subtitle: 'Explore your available courses.',
+    course: 'Python for practical problem-solving',
+    progress: '42%',
+    lesson: 'Working with functions',
+    note: 'Up next · Lesson 05',
+  },
+  Assessments: {
+    welcome: 'Check your understanding',
+    subtitle: 'Practice tests and feedback in one clear view.',
+    course: 'JavaScript fundamentals quiz',
+    progress: 'Ready',
+    lesson: '12 questions · 20 minutes',
+    note: 'Available now · Practice test',
+  },
+}
+
+const courseCategories = ['All courses', 'Development', 'Data & AI', 'Cloud']
+
+const courses = [
+  {
+    title: 'Full-stack development',
+    category: 'Development',
+    description: 'Build modern web experiences from interface to API.',
+    detail: '8 modules · 24 lessons',
+    image: '/images/learning-laptop.webp',
+    imageAlt: 'Learner working on a laptop in a bright study space',
+    icon: Code2,
+    tone: 'blue',
+  },
+  {
+    title: 'Python for practical problem-solving',
+    category: 'Development',
+    description: 'Start with the essentials, then turn ideas into useful tools.',
+    detail: '6 modules · 18 lessons',
+    image: '/images/classroom.webp',
+    imageAlt: 'A modern classroom prepared for a learning session',
+    icon: BrainCircuit,
+    tone: 'teal',
+  },
+  {
+    title: 'Data analytics foundations',
+    category: 'Data & AI',
+    description: 'Read data, uncover patterns, and tell a clearer story.',
+    detail: '5 modules · 16 lessons',
+    image: '/images/data-analytics.webp',
+    imageAlt: 'A laptop displaying charts and data visualizations',
+    icon: FileText,
+    tone: 'gold',
+  },
+  {
+    title: 'Cloud computing essentials',
+    category: 'Cloud',
+    description: 'Understand the building blocks behind dependable services.',
+    detail: '4 modules · 12 lessons',
+    image: '/images/cloud-network.webp',
+    imageAlt: 'A digital globe representing connected cloud services',
+    icon: Cloud,
+    tone: 'sky',
+  },
+]
+
+const learningSteps = [
+  {
+    number: '01',
+    title: 'Find your course',
+    copy: 'Browse a clear course library and choose what you want to learn next.',
+    icon: Search,
+  },
+  {
+    number: '02',
+    title: 'Learn at your pace',
+    copy: 'Watch recorded lessons, save your place, and revisit key ideas.',
+    icon: CirclePlay,
+  },
+  {
+    number: '03',
+    title: 'See your progress',
+    copy: 'Take a practice test and understand what to work on next.',
+    icon: Award,
+  },
+]
+
+function Brand() {
+  return (
+    <a className="brand" href="#top" aria-label="Aurelia Learning Portal, home">
+      <span className="brand__mark" aria-hidden="true"><BookOpen size={19} strokeWidth={2} /></span>
+      <span className="brand__name">
+        <strong>Aurelia</strong>
+        <small>Learning Portal</small>
+      </span>
+    </a>
+  )
+}
+
+function PortalDashboard({ onPreview }) {
+  const [activeTab, setActiveTab] = useState('Overview')
+  const currentView = dashboardViews[activeTab]
+  const isAssessment = activeTab === 'Assessments'
+
+  return (
+    <div className="portal-window">
+      <div className="portal-topbar">
+        <div className="portal-window-brand">
+          <span className="portal-window-brand__mark"><BookOpen size={14} aria-hidden="true" /></span>
+          <span>Aurelia <b>learn</b></span>
+        </div>
+        <div className="portal-topbar__tools">
+          <div className="portal-search"><Search size={14} aria-hidden="true" /><span>Search learning</span><kbd>⌘ K</kbd></div>
+          <span className="portal-icon-button" aria-hidden="true">
+            <Bell size={16} aria-hidden="true" /><i />
+          </span>
+          <span className="avatar avatar--small" aria-label="Alex Chen profile">AC</span>
+        </div>
+      </div>
+
+      <div className="portal-layout">
+        <aside className="portal-sidebar" aria-label="Portal sections">
+          <p className="portal-sidebar__label">WORKSPACE</p>
+          <div className="portal-sidebar__links">
+            {dashboardTabs.map(({ label, icon: Icon }) => (
+              <button
+                className={`portal-side-link${activeTab === label ? ' is-active' : ''}`}
+                type="button"
+                key={label}
+                aria-pressed={activeTab === label}
+                onClick={() => setActiveTab(label)}
+              >
+                <Icon size={16} aria-hidden="true" />
+                <span>{label}</span>
+                {label === 'Assessments' && <span className="portal-side-link__count">2</span>}
+              </button>
+            ))}
+          </div>
+          <div className="portal-sidebar__course">
+            <span className="course-dot" />
+            <div><b>Learning plan</b><small>Current term</small></div>
+            <ChevronDown size={14} aria-hidden="true" />
+          </div>
+          <div className="portal-sidebar__profile">
+            <span className="avatar">AC</span>
+            <span><b>Alex Chen</b><small>Student account</small></span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </div>
+        </aside>
+
+        <div className="portal-main">
+          <div className="portal-greeting">
+            <div>
+              <p className="portal-overline">YOUR LEARNING · OVERVIEW</p>
+              <p className="portal-greeting__title">{currentView.welcome}</p>
+              <p>{currentView.subtitle}</p>
+            </div>
+            <span className="portal-date">
+              <CalendarDays size={14} aria-hidden="true" /> This week <ChevronDown size={13} aria-hidden="true" />
+            </span>
+          </div>
+
+          <div className="portal-content-grid">
+            <div className="portal-focus-card">
+              <div className="portal-focus-card__heading">
+                <div>
+                  <span className="portal-card-label">{isAssessment ? 'PRACTICE ASSESSMENT' : 'PICK UP WHERE YOU LEFT OFF'}</span>
+                  <p className="portal-focus-title">{currentView.course}</p>
+                </div>
+                <span className={`portal-progress-tag${isAssessment ? ' portal-progress-tag--ready' : ''}`}>
+                  {currentView.progress}{!isAssessment && ' complete'}
+                </span>
+              </div>
+              <button
+                className="portal-lesson-image"
+                type="button"
+                onClick={onPreview}
+                aria-label="Play recorded lesson preview"
+              >
+                <img src="/images/lesson-preview.webp" alt="" />
+                <span className="portal-lesson-image__play"><Play size={17} fill="currentColor" aria-hidden="true" /></span>
+                <span className="portal-lesson-image__length"><Clock3 size={12} aria-hidden="true" /> 12:48</span>
+                <span className="portal-lesson-image__type">RECORDED LESSON</span>
+              </button>
+              <div className="portal-lesson-footer">
+                <div>
+                  <b>{currentView.lesson}</b>
+                  <span>{currentView.note}</span>
+                </div>
+                <button className="portal-continue" type="button" onClick={onPreview} aria-label="Continue the lesson preview">
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </div>
+              <div className={`portal-progress-track${isAssessment ? ' portal-progress-track--complete' : ''}`} aria-hidden="true">
+                <span />
+              </div>
+            </div>
+
+            <div className="portal-side-stack">
+              <div className="portal-week-card">
+                <div className="portal-mini-heading">
+                  <span>YOUR WEEK</span>
+                  <span aria-hidden="true"><ArrowUpRight size={14} /></span>
+                </div>
+                <div className="week-number">04<span>h</span> <small>20m</small></div>
+                <p>Learning time <span>+12% this week</span></p>
+                <div className="week-chart" aria-label="Weekly learning activity chart">
+                  {[34, 52, 40, 78, 60, 92, 48].map((height, index) => (
+                    <span className={index === 5 ? 'is-today' : ''} style={{ '--bar-height': `${height}%` }} key={index}>
+                      <i />
+                    </span>
+                  ))}
+                </div>
+                <div className="week-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              </div>
+              <div className="portal-assessment-card">
+                <span className="assessment-icon"><ClipboardCheck size={17} aria-hidden="true" /></span>
+                <div><b>Quick check-in</b><span>JavaScript · 12 questions</span></div>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+          <div className="portal-bottom-note"><Sparkles size={13} aria-hidden="true" /> A calm place to make progress, one lesson at a time.</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function CourseCard({ course, onPreview, hidden }) {
+  const Icon = course.icon
+
+  return (
+    <article className={`course-card course-card--${course.tone}`} data-reveal hidden={hidden}>
+      <button className="course-card__image" type="button" onClick={onPreview} aria-label={`Preview ${course.title}`}>
+        <img src={course.image} alt={course.imageAlt} loading="lazy" />
+        <span className="course-card__image-icon"><Icon size={18} aria-hidden="true" /></span>
+        <span className="course-card__play"><Play size={14} fill="currentColor" aria-hidden="true" /></span>
+      </button>
+      <div className="course-card__body">
+        <div className="course-card__meta"><span>{course.category}</span><span>{course.detail}</span></div>
+        <h3>{course.title}</h3>
+        <p>{course.description}</p>
+        <button className="course-card__link" type="button" onClick={onPreview}>
+          Preview course <ArrowUpRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function App() {
+  const pageRef = useRef(null)
+  const dialogRef = useRef(null)
+  const videoRef = useRef(null)
+  const scrollRefreshRef = useRef(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeCategory, setActiveCategory] = useState('All courses')
+  const [videoOpen, setVideoOpen] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  const visibleCourses = activeCategory === 'All courses'
+    ? courses
+    : courses.filter((course) => course.category === activeCategory)
+
+  useEffect(() => {
+    const updateHeader = () => {
+      const next = window.scrollY > 18
+      setScrolled((current) => current === next ? current : next)
+    }
+
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
+
+  useEffect(() => {
+    const enableKeyboardNavigation = (event) => {
+      if (event.key === 'Tab') document.documentElement.classList.add('keyboard-navigation')
+    }
+    const restorePointerNavigation = () => document.documentElement.classList.remove('keyboard-navigation')
+    window.addEventListener('keydown', enableKeyboardNavigation)
+    window.addEventListener('pointerdown', restorePointerNavigation)
+    return () => {
+      window.removeEventListener('keydown', enableKeyboardNavigation)
+      window.removeEventListener('pointerdown', restorePointerNavigation)
+      document.documentElement.classList.remove('keyboard-navigation')
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updatePreference = () => setReducedMotion(preference.matches)
+    updatePreference()
+    preference.addEventListener('change', updatePreference)
+    return () => preference.removeEventListener('change', updatePreference)
+  }, [])
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (videoOpen && !dialog.open) dialog.showModal()
+    if (!videoOpen && dialog.open) dialog.close()
+  }, [videoOpen])
+
+  useEffect(() => {
+    const root = pageRef.current
+    if (!root || reducedMotion) return undefined
+
+    let cancelled = false
+    let cleanup
+    import('./scrollAnimations.js')
+      .then(({ attachScrollAnimations }) => {
+        if (cancelled) return
+        const animations = attachScrollAnimations(root)
+        cleanup = animations.cleanup
+        scrollRefreshRef.current = animations.refresh
+      })
+      .catch((error) => {
+        if (!cancelled) console.error('Unable to load LMS scroll animations.', error)
+      })
+
+    return () => {
+      cancelled = true
+      cleanup?.()
+      scrollRefreshRef.current = null
+    }
+  }, [reducedMotion])
+
+  useEffect(() => {
+    scrollRefreshRef.current?.()
+  }, [activeCategory])
+
+  const closeMenu = () => setMenuOpen(false)
+  const openVideo = () => setVideoOpen(true)
+  const closeVideo = () => {
+    videoRef.current?.pause()
+    setVideoOpen(false)
+  }
+
+  return (
+    <div className="site-shell" ref={pageRef}>
+      <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
+      <a className="skip-link" href="#main">Skip to content</a>
+
+      <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+        <div className="page-wrap nav-wrap">
+          <Brand />
+          <nav className={`primary-nav${menuOpen ? ' primary-nav--open' : ''}`} id="main-navigation" aria-label="Main navigation">
+            {navigation.map(([label, href]) => (
+              <a key={href} href={href} onClick={closeMenu}>{label}</a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={15} aria-hidden="true" /></a>
+          </div>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" id="top" aria-labelledby="hero-title" data-enter>
+          <div className="page-wrap hero-inner">
+            <div className="hero-copy" data-enter>
+              <p className="hero-kicker"><span className="live-dot" /> AURELIA LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
+              <h1 id="hero-title">A clearer way to keep learning.</h1>
+              <p className="hero-lead">
+                Your courses, recorded lessons, assessments, and progress — together in one calm, connected learning space.
+              </p>
+              <div className="hero-actions">
+                <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="button button--secondary" href="#portal"><Play size={15} aria-hidden="true" /> Open portal preview</a>
+              </div>
+              <div className="hero-trust">
+                <span><Check size={14} aria-hidden="true" /> Pick up where you left off</span>
+                <span><Check size={14} aria-hidden="true" /> Learn at your own pace</span>
+              </div>
+              <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
+            </div>
+
+            <div className="hero-dashboard-wrap" data-enter>
+              <div className="hero-glow" aria-hidden="true" />
+              <div className="hero-dashboard" id="portal">
+                <PortalDashboard onPreview={openVideo} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="portal-benefits" aria-label="Portal features">
+          <div className="page-wrap benefits-row">
+            <span className="benefits-lead">ONE PORTAL FOR</span>
+            <span><BookOpen size={17} aria-hidden="true" /> Courses</span>
+            <span><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
+            <span><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
+            <span><Award size={17} aria-hidden="true" /> Progress reports</span>
+          </div>
+        </section>
+
+        <section className="experience-section" id="experience" aria-labelledby="experience-title">
+          <div className="page-wrap experience-grid">
+            <div className="experience-copy" data-reveal>
+              <span className="eyebrow">Learning, without the loose ends</span>
+              <h2 id="experience-title">Everything for your next lesson is already in reach.</h2>
+              <p>
+                Move from a recorded class to a quick assessment and back to your course without losing your place.
+                Aurelia keeps the important parts of learning connected.
+              </p>
+              <a className="text-link" href="#how-it-works">See how it works <ArrowRight size={15} aria-hidden="true" /></a>
+            </div>
+            <div className="lesson-story" data-reveal>
+              <div className="lesson-photo">
+                <img data-parallax-image src="/images/study-group.webp" alt="A small study group sharing a lesson on a laptop" loading="lazy" />
+                <button className="lesson-photo__play" type="button" onClick={openVideo} aria-label="Play recorded lesson preview">
+                  <Play size={18} fill="currentColor" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="courses-section" id="courses" aria-labelledby="courses-title">
+          <div className="page-wrap">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">The course library</span>
+                <h2 id="courses-title">Choose a skill. Start with one lesson.</h2>
+              </div>
+              <p>Explore a few example learning paths in the Aurelia portal preview.</p>
+            </div>
+            <div className="course-filters" role="group" aria-label="Filter courses">
+              {courseCategories.map((category) => (
+                <button
+                  type="button"
+                  className={activeCategory === category ? 'is-active' : ''}
+                  aria-pressed={activeCategory === category}
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            <div className="course-grid" data-reveal-group>
+              {courses.map((course) => (
+                <CourseCard
+                  course={course}
+                  onPreview={openVideo}
+                  hidden={!visibleCourses.includes(course)}
+                  key={course.title}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="path-section" id="how-it-works" aria-labelledby="path-title">
+          <div className="page-wrap path-layout">
+            <div className="path-heading" data-reveal>
+              <span className="eyebrow">A simple learning rhythm</span>
+              <h2 id="path-title">A learning path from lesson to progress.</h2>
+              <p>Stay focused on the learning, while the portal keeps each step easy to find.</p>
+              <div className="path-photo" aria-hidden="true">
+                <img src="/images/learning-path.webp" alt="" loading="lazy" />
+              </div>
+              <a className="button button--secondary" href="#portal">Open portal preview <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+            <div className="learning-path">
+              <span className="learning-path__track" aria-hidden="true"><i className="learning-path__progress" /></span>
+              {learningSteps.map(({ number, title, copy, icon: Icon }) => (
+                <article className="path-step" data-reveal key={number}>
+                  <span className="path-step__number">{number}</span>
+                  <span className="path-step__icon"><Icon size={18} aria-hidden="true" /></span>
+                  <div className="path-step__copy">
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                  </div>
+                  <Check className="path-step__check" size={17} aria-hidden="true" />
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="closing-section" id="contact" aria-labelledby="closing-title">
+          <div className="page-wrap closing-inner">
+            <div className="closing-art" aria-hidden="true">
+              <div className="closing-art__ring closing-art__ring--one" />
+              <div className="closing-art__ring closing-art__ring--two" />
+              <BookOpen size={42} strokeWidth={1.2} />
+            </div>
+            <div className="closing-copy" data-reveal>
+              <span className="eyebrow">Your learning space</span>
+              <h2 id="closing-title">Your next lesson is one click away.</h2>
+              <p>Explore the portal and see how a more connected learning day can feel.</p>
+            </div>
+            <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={16} aria-hidden="true" /></a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="page-wrap footer-main">
+          <Brand />
+          <nav aria-label="Footer navigation">
+            <a href="#courses">Courses</a>
+            <a href="#experience">Learning experience</a>
+            <a href="#how-it-works">How it works</a>
+          </nav>
+          <a className="footer-top" href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
+        <div className="page-wrap footer-bottom">
+          <span>© {currentYear} Aurelia Learning Portal</span>
+          <span>Photos & lesson preview: Unsplash and Pexels</span>
+        </div>
+      </footer>
+
+      <dialog
+        className="lesson-dialog"
+        ref={dialogRef}
+        aria-labelledby="lesson-dialog-title"
+        onClose={() => {
+          videoRef.current?.pause()
+          setVideoOpen(false)
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeVideo()
+        }}
+      >
+        <div className="lesson-dialog__header">
+          <div><span className="eyebrow">Aurelia lesson preview</span><h2 id="lesson-dialog-title">A recorded class, on your time.</h2></div>
+          <button className="dialog-close" type="button" aria-label="Close lesson preview" onClick={closeVideo}><X size={20} aria-hidden="true" /></button>
+        </div>
+        <video ref={videoRef} controls playsInline preload="none" poster="/images/lesson-preview.webp">
+          <source src={lessonVideo} type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <p className="lesson-dialog__note">Stock footage shown as a recorded lesson preview.</p>
+      </dialog>
+    </div>
+  )
+}
+
+export default App

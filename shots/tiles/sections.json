@@ -1,0 +1,270 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 3787,
+   "screens": 4.21,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "top",
+     "cls": "hero",
+     "top": 0,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "",
+     "cls": "portal-benefits",
+     "top": 900,
+     "h": 79,
+     "hScreens": 0.09,
+     "offGrid": 79,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 900
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "experience",
+     "cls": "experience-section",
+     "top": 979,
+     "h": 664,
+     "hScreens": 0.74,
+     "offGrid": 664,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 979
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "courses",
+     "cls": "courses-section",
+     "top": 1643,
+     "h": 856,
+     "hScreens": 0.95,
+     "offGrid": 856,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 1643
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "how-it-works",
+     "cls": "path-section",
+     "top": 2499,
+     "h": 833,
+     "hScreens": 0.93,
+     "offGrid": 833,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 2499
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "contact",
+     "cls": "closing-section",
+     "top": 3333,
+     "h": 314,
+     "hScreens": 0.35,
+     "offGrid": 314,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 2887,
+       "cutTop": 446,
+       "height": 314
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": "site-footer",
+     "top": 3647,
+     "h": 140,
+     "hScreens": 0.16,
+     "offGrid": 140,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 2887,
+       "cutTop": 760,
+       "height": 140
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 0,
+   "scrollHeight": 4554,
+   "screens": 5.4,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "top",
+     "cls": "hero",
+     "top": 0,
+     "h": 1207,
+     "hScreens": 1.43,
+     "offGrid": 363,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      },
+      {
+       "file": "mobile-sec-01-b.jpg",
+       "scrollY": 363
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "",
+     "cls": "portal-benefits",
+     "top": 1207,
+     "h": 72,
+     "hScreens": 0.09,
+     "offGrid": 72,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 1207
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "experience",
+     "cls": "experience-section",
+     "top": 1279,
+     "h": 757,
+     "hScreens": 0.9,
+     "offGrid": 757,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 1279
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "courses",
+     "cls": "courses-section",
+     "top": 2036,
+     "h": 1162,
+     "hScreens": 1.38,
+     "offGrid": 318,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 2036
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 2354
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "how-it-works",
+     "cls": "path-section",
+     "top": 3199,
+     "h": 908,
+     "hScreens": 1.08,
+     "offGrid": 64,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 3199
+      },
+      {
+       "file": "mobile-sec-05-b.jpg",
+       "scrollY": 3263
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "contact",
+     "cls": "closing-section",
+     "top": 4107,
+     "h": 310,
+     "hScreens": 0.37,
+     "offGrid": 310,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 3710,
+       "cutTop": 397,
+       "height": 310
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": "site-footer",
+     "top": 4417,
+     "h": 137,
+     "hScreens": 0.16,
+     "offGrid": 137,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 3710,
+       "cutTop": 707,
+       "height": 137
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-28T11:25:56.073Z"
+}
