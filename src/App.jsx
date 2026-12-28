@@ -145,6 +145,23 @@ function Brand() {
   )
 }
 
+function PortalPreloader({ leaving }) {
+  return (
+    <div className={`portal-preloader${leaving ? ' portal-preloader--leaving' : ''}`} role="status" aria-live="polite">
+      <div className="portal-preloader__content">
+        <div className="portal-preloader__emblem" aria-hidden="true">
+          <span className="portal-preloader__orbit" />
+          <span className="portal-preloader__mark"><BookOpen size={25} strokeWidth={1.8} /></span>
+          <span className="portal-preloader__spark" />
+        </div>
+        <p className="portal-preloader__brand">Aurelia <span>Learning Portal</span></p>
+        <p className="portal-preloader__message">Preparing your learning space</p>
+        <div className="portal-preloader__track" aria-hidden="true"><span /></div>
+      </div>
+    </div>
+  )
+}
+
 function PortalDashboard({ onPreview }) {
   const [activeTab, setActiveTab] = useState('Overview')
   const currentView = dashboardViews[activeTab]
@@ -307,6 +324,8 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('All courses')
   const [videoOpen, setVideoOpen] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [preloaderVisible, setPreloaderVisible] = useState(true)
+  const [preloaderLeaving, setPreloaderLeaving] = useState(false)
 
   const visibleCourses = activeCategory === 'All courses'
     ? courses
@@ -321,6 +340,39 @@ function App() {
     updateHeader()
     window.addEventListener('scroll', updateHeader, { passive: true })
     return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
+
+  useEffect(() => {
+    const startedAt = performance.now()
+    const shouldReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const minimumDisplayTime = shouldReduceMotion ? 250 : 720
+    const exitDuration = shouldReduceMotion ? 0 : 380
+    let hideTimer
+    let removeTimer
+    let fallbackTimer
+    let dismissalQueued = false
+
+    const hidePreloader = () => {
+      if (dismissalQueued) return
+      dismissalQueued = true
+      window.clearTimeout(fallbackTimer)
+      const remainingTime = Math.max(0, minimumDisplayTime - (performance.now() - startedAt))
+      hideTimer = window.setTimeout(() => {
+        setPreloaderLeaving(true)
+        removeTimer = window.setTimeout(() => setPreloaderVisible(false), exitDuration)
+      }, remainingTime)
+    }
+
+    fallbackTimer = window.setTimeout(hidePreloader, 1800)
+    if (document.readyState === 'complete') hidePreloader()
+    else window.addEventListener('load', hidePreloader, { once: true })
+
+    return () => {
+      window.removeEventListener('load', hidePreloader)
+      window.clearTimeout(hideTimer)
+      window.clearTimeout(removeTimer)
+      window.clearTimeout(fallbackTimer)
+    }
   }, [])
 
   useEffect(() => {
@@ -398,6 +450,7 @@ function App() {
 
   return (
     <div className="site-shell" ref={pageRef}>
+      {preloaderVisible && <PortalPreloader leaving={preloaderLeaving} />}
       <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
       <a className="skip-link" href="#main">Skip to content</a>
 

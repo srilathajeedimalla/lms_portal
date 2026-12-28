@@ -76,6 +76,37 @@ svg { flex: 0 0 auto; }
 }
 .skip-link:focus { transform: translateY(0); }
 
+.portal-preloader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(221,233,255,.62), rgba(255,255,255,0) 36%),
+    #fff;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 380ms ease, visibility 380ms ease;
+}
+.portal-preloader--leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.portal-preloader__content { display: flex; flex-direction: column; align-items: center; text-align: center; animation: preloader-arrive 520ms cubic-bezier(.2,.8,.2,1) both; }
+.portal-preloader__emblem { position: relative; width: 82px; height: 82px; display: grid; place-items: center; margin-bottom: 22px; }
+.portal-preloader__orbit { position: absolute; inset: 0; border: 1px solid #dce6f8; border-top-color: var(--blue); border-radius: 50%; animation: preloader-spin 1.8s linear infinite; }
+.portal-preloader__mark { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid #e1e9f4; border-radius: 17px; color: var(--blue); background: rgba(255,255,255,.92); box-shadow: 0 10px 28px rgba(34,68,110,.12); }
+.portal-preloader__spark { position: absolute; top: 10px; right: 7px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #49a89e; box-shadow: 0 0 0 3px #e6f4f1; animation: preloader-pulse 1.5s ease-in-out infinite; }
+.portal-preloader__brand { margin: 0; color: var(--ink); font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.045em; }
+.portal-preloader__brand span { margin-left: 4px; color: #64788b; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.portal-preloader__message { margin: 10px 0 0; color: #53687b; font-size: 12px; }
+.portal-preloader__track { width: 116px; height: 3px; margin-top: 23px; overflow: hidden; border-radius: 999px; background: #e8edf5; }
+.portal-preloader__track span { width: 38%; height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg, var(--blue), #4cb5ac); animation: preloader-sweep 1.2s ease-in-out infinite; }
+@keyframes preloader-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes preloader-spin { to { transform: rotate(360deg); } }
+@keyframes preloader-pulse { 50% { transform: scale(.78); opacity: .7; } }
+@keyframes preloader-sweep { from { transform: translateX(-115%); } to { transform: translateX(280%); } }
+
 .site-header {
   position: fixed;
   z-index: 40;
