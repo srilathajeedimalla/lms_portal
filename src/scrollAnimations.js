@@ -5,18 +5,35 @@ gsap.registerPlugin(ScrollTrigger)
 
 export function attachScrollAnimations(root) {
   const context = gsap.context(() => {
-    const revealItems = gsap.utils.toArray('[data-reveal]', root)
-    ScrollTrigger.batch(revealItems, {
-      start: 'top 88%',
-      once: true,
-      interval: 0.1,
-      batchMax: 4,
-      onEnter: (elements) => gsap.fromTo(
-        elements,
-        { autoAlpha: 0, y: 22 },
-        { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', overwrite: 'auto' },
-      ),
-    })
+    const revealItems = gsap.utils.toArray('[data-reveal]:not([hidden])', root)
+    const pendingRevealItems = revealItems.filter((element) => element.getBoundingClientRect().top > window.innerHeight)
+    if (pendingRevealItems.length) {
+      gsap.set(pendingRevealItems, { autoAlpha: 0, y: 34, filter: 'blur(6px)' })
+      ScrollTrigger.batch(pendingRevealItems, {
+        start: 'top 82%',
+        once: true,
+        interval: 0.12,
+        batchMax: 3,
+        onEnter: (elements) => gsap.to(elements, {
+          autoAlpha: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 0.88,
+          stagger: 0.13,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        }),
+        onEnterBack: (elements) => gsap.to(elements, {
+          autoAlpha: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        }),
+      })
+    }
 
     const path = root.querySelector('.learning-path')
     const progressFill = root.querySelector('.learning-path__progress')
@@ -35,14 +52,15 @@ export function attachScrollAnimations(root) {
 
     const parallaxImage = root.querySelector('[data-parallax-image]')
     if (parallaxImage) {
-      gsap.to(parallaxImage, {
-        yPercent: -7,
+      gsap.fromTo(parallaxImage, { scale: 1.04, yPercent: 3 }, {
+        scale: 1.11,
+        yPercent: -9,
         ease: 'none',
         scrollTrigger: {
           trigger: parallaxImage.closest('.lesson-story'),
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 0.5,
+          scrub: 0.65,
         },
       })
     }
@@ -64,8 +82,8 @@ export function attachScrollAnimations(root) {
     if (!dashboard || !hero) return undefined
 
     gsap.to(dashboard, {
-      y: -30,
-      rotateX: 1,
+      y: -44,
+      rotateX: 1.25,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,

@@ -271,7 +271,7 @@ function PortalDashboard({ onPreview }) {
                 <p>Learning time <span>+12% this week</span></p>
                 <div className="week-chart" aria-label="Weekly learning activity chart">
                   {[34, 52, 40, 78, 60, 92, 48].map((height, index) => (
-                    <span className={index === 5 ? 'is-today' : ''} style={{ '--bar-height': `${height}%` }} key={index}>
+                  <span className={index === 5 ? 'is-today' : ''} style={{ '--bar-height': `${height}%`, '--bar-delay': `${index * 70}ms` }} key={index}>
                       <i />
                     </span>
                   ))}
@@ -447,6 +447,19 @@ function App() {
     videoRef.current?.pause()
     setVideoOpen(false)
   }
+  const handleDashboardPointerMove = (event) => {
+    if (reducedMotion || event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
+    event.currentTarget.style.setProperty('--dashboard-tilt-x', `${(x * 1.25).toFixed(2)}deg`)
+    event.currentTarget.style.setProperty('--dashboard-tilt-y', `${(-y * 1.25).toFixed(2)}deg`)
+  }
+  const resetDashboardPointer = (event) => {
+    event.currentTarget.style.setProperty('--dashboard-tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--dashboard-tilt-y', '0deg')
+  }
 
   return (
     <div className="site-shell" ref={pageRef}>
@@ -483,7 +496,7 @@ function App() {
           <div className="page-wrap hero-inner">
             <div className="hero-copy" data-enter>
               <p className="hero-kicker"><span className="live-dot" /> AURELIA LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
-              <h1 id="hero-title">A clearer way to keep learning.</h1>
+              <h1 id="hero-title" data-enter-title>A clearer way to keep learning.</h1>
               <p className="hero-lead">
                 Your courses, recorded lessons, assessments, and progress — together in one calm, connected learning space.
               </p>
@@ -498,7 +511,12 @@ function App() {
               <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
             </div>
 
-            <div className="hero-dashboard-wrap" data-enter>
+            <div
+              className="hero-dashboard-wrap"
+              data-enter
+              onPointerMove={handleDashboardPointerMove}
+              onPointerLeave={resetDashboardPointer}
+            >
               <div className="hero-glow" aria-hidden="true" />
               <div className="hero-dashboard" id="portal">
                 <PortalDashboard onPreview={openVideo} />
@@ -509,11 +527,11 @@ function App() {
 
         <section className="portal-benefits" aria-label="Portal features">
           <div className="page-wrap benefits-row">
-            <span className="benefits-lead">ONE PORTAL FOR</span>
-            <span><BookOpen size={17} aria-hidden="true" /> Courses</span>
-            <span><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
-            <span><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
-            <span><Award size={17} aria-hidden="true" /> Progress reports</span>
+            <span className="benefits-lead" data-reveal>ONE PORTAL FOR</span>
+            <span data-reveal><BookOpen size={17} aria-hidden="true" /> Courses</span>
+            <span data-reveal><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
+            <span data-reveal><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
+            <span data-reveal><Award size={17} aria-hidden="true" /> Progress reports</span>
           </div>
         </section>
 
@@ -541,14 +559,14 @@ function App() {
 
         <section className="courses-section" id="courses" aria-labelledby="courses-title">
           <div className="page-wrap">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <div>
                 <span className="eyebrow">The course library</span>
                 <h2 id="courses-title">Choose a skill. Start with one lesson.</h2>
               </div>
               <p>Explore a few example learning paths in the Aurelia portal preview.</p>
             </div>
-            <div className="course-filters" role="group" aria-label="Filter courses">
+            <div className="course-filters" role="group" aria-label="Filter courses" data-reveal>
               {courseCategories.map((category) => (
                 <button
                   type="button"

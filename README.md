@@ -1,6 +1,6 @@
 # Aurelia Learning Portal
 
-A responsive frontend concept for a fictional learning management system. The sample experience includes a branded, motion-aware preloader, an interactive learner dashboard, course filters, recorded-lesson previews, assessment states, scroll-linked motion, and a light visual system.
+A responsive frontend concept for a fictional learning management system. The sample experience includes a branded, motion-aware preloader, an interactive learner dashboard, course filters, recorded-lesson previews, assessment states, scroll-triggered reveals, image parallax, a subtle pointer-responsive dashboard tilt, and a light visual system. Scroll and pointer motion respect the user's reduced-motion preference.
 
 ## Run locally
 

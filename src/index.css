@@ -230,6 +230,11 @@ html.m-enter .hero-copy[data-enter] { animation: hero-rise .72s both; }
   letter-spacing: -.075em;
   line-height: 1.06;
 }
+html.m-enter .hero h1[data-enter-title] { animation: headline-arrive .88s .18s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes headline-arrive {
+  from { opacity: 0; filter: blur(7px); transform: translateY(28px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
 .hero-lead { max-width: 450px; margin: 21px 0 0; color: var(--body); font-size: 14px; line-height: 1.8; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
 .hero-trust { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 24px; }
@@ -252,6 +257,9 @@ html.m-enter .hero-dashboard-wrap[data-enter] { animation: hero-rise .9s .12s bo
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 28px 80px rgba(33,62,99,.13), 0 3px 8px rgba(33,62,99,.04);
+  transform: rotateX(var(--dashboard-tilt-y, 0deg)) rotateY(var(--dashboard-tilt-x, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease-out;
 }
 .portal-topbar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid #edf0f4; background: #fff; }
 .portal-window-brand { display: inline-flex; align-items: center; gap: 7px; color: #334d69; font-size: 10px; font-weight: 600; }
@@ -313,7 +321,9 @@ html.m-enter .hero-dashboard-wrap[data-enter] { animation: hero-rise .9s .12s bo
 .portal-continue { width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; border: 0; border-radius: 7px; color: #fff; background: var(--blue); cursor: pointer; transition: transform 160ms ease; }
 .portal-continue:hover { transform: translateX(2px); }
 .portal-progress-track { height: 3px; margin-top: 10px; overflow: hidden; border-radius: 4px; background: #edf0f5; }
-.portal-progress-track span { width: 68%; height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg,#4169e1,#73a5f2); }
+.portal-progress-track span { width: 68%; height: 100%; display: block; transform-origin: left; border-radius: inherit; background: linear-gradient(90deg,#4169e1,#73a5f2); }
+html.m-enter .portal-progress-track span { animation: dashboard-progress 900ms .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes dashboard-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .portal-progress-track--complete span { width: 100%; background: #4aab9e; }
 .portal-side-stack { display: grid; align-content: start; gap: 9px; }
 .portal-week-card { padding: 10px; border: 1px solid #e9edf2; border-radius: 9px; background: linear-gradient(155deg,#fbfcff,#f7f9ff); }
@@ -326,7 +336,9 @@ html.m-enter .hero-dashboard-wrap[data-enter] { animation: hero-rise .9s .12s bo
 .portal-week-card > p span { color: #176f66; }
 .week-chart { height: 45px; display: flex; align-items: end; gap: 5px; padding: 5px 1px 0; border-bottom: 1px solid #e8edf2; }
 .week-chart > span { height: 100%; flex: 1; display: flex; align-items: end; }
-.week-chart i { width: 100%; height: var(--bar-height); border-radius: 3px 3px 0 0; background: #dce5fc; }
+.week-chart i { width: 100%; height: var(--bar-height); transform: scaleY(1); transform-origin: bottom; border-radius: 3px 3px 0 0; background: #dce5fc; }
+html.m-enter .week-chart i { animation: chart-rise 680ms calc(260ms + var(--bar-delay, 0ms)) cubic-bezier(.2,.7,.2,1) both; }
+@keyframes chart-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .week-chart .is-today i { background: #6484e6; }
 .week-days { display: flex; justify-content: space-between; margin-top: 5px; color: #53687b; font-size: 6px; }
 .portal-assessment-card { display: flex; align-items: center; gap: 7px; padding: 9px 8px; border: 1px solid #e9edf2; border-radius: 8px; background: #fff; }
