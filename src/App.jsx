@@ -78,7 +78,7 @@ const courses = [
     image: '/images/learning-laptop.webp',
     imageAlt: 'Learner working on a laptop in a bright study space',
     icon: Code2,
-    tone: 'blue',
+    tone: 'forest',
   },
   {
     title: 'Python for practical problem-solving',
@@ -88,7 +88,7 @@ const courses = [
     image: '/images/classroom.webp',
     imageAlt: 'A modern classroom prepared for a learning session',
     icon: BrainCircuit,
-    tone: 'teal',
+    tone: 'sage',
   },
   {
     title: 'Data analytics foundations',
@@ -98,7 +98,7 @@ const courses = [
     image: '/images/data-analytics.webp',
     imageAlt: 'A laptop displaying charts and data visualizations',
     icon: FileText,
-    tone: 'gold',
+    tone: 'clay',
   },
   {
     title: 'Cloud computing essentials',
@@ -108,7 +108,7 @@ const courses = [
     image: '/images/cloud-network.webp',
     imageAlt: 'A digital globe representing connected cloud services',
     icon: Cloud,
-    tone: 'sky',
+    tone: 'gold',
   },
 ]
 
@@ -503,6 +503,9 @@ function App() {
     <div className="site-shell" ref={pageRef}>
       {preloaderVisible && <PortalPreloader leaving={preloaderLeaving} />}
       <a className="skip-link" href="#main">Skip to content</a>
+      <div className="scroll-progress" aria-hidden="true">
+        <span data-scroll-progress />
+      </div>
 
       <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
         <div className="page-wrap nav-wrap">
@@ -644,7 +647,8 @@ function App() {
                   </div>
                 ))}
               </div>
-              <div className="journey-chapters">
+              <div className="journey-chapters" data-journey-track>
+                <span className="journey-chapters__track" aria-hidden="true"><span /></span>
                 {learningSteps.map(({ number, title, copy, icon: Icon, ...step }) => (
                   <article className="journey-chapter" data-journey-step key={number}>
                     <span className="journey-chapter__number">{number}</span>

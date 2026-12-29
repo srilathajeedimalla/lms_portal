@@ -5,6 +5,78 @@ gsap.registerPlugin(ScrollTrigger)
 
 export function attachScrollAnimations(root) {
   const responsiveMotion = gsap.matchMedia()
+
+  responsiveMotion.add('(prefers-reduced-motion: no-preference)', () => {
+    const progressBar = root.querySelector('[data-scroll-progress]')
+    if (progressBar) {
+      gsap.to(progressBar, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.45,
+        },
+      })
+    }
+
+    const experienceSection = root.querySelector('.experience-section')
+    const dashboard = root.querySelector('.experience-dashboard .hero-dashboard')
+    if (experienceSection && dashboard) {
+      gsap.fromTo(dashboard, {
+        y: 42,
+        rotationX: 5,
+        rotationY: -3,
+        scale: 0.98,
+        transformPerspective: 1200,
+      }, {
+        y: 0,
+        rotationX: 0,
+        rotationY: 0,
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: experienceSection,
+          start: 'top bottom',
+          end: 'center 55%',
+          scrub: 0.8,
+        },
+      })
+    }
+
+    const weekCard = root.querySelector('.portal-week-card')
+    const chartBars = gsap.utils.toArray('.week-chart i', root)
+    if (weekCard && chartBars.length) {
+      gsap.fromTo(chartBars, { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        stagger: 0.045,
+        scrollTrigger: {
+          trigger: weekCard,
+          start: 'top 92%',
+          end: 'top 48%',
+          scrub: 0.65,
+        },
+      })
+    }
+
+    const journeyTrack = root.querySelector('[data-journey-track]')
+    if (journeyTrack) {
+      const updateProgress = (self) => {
+        journeyTrack.style.setProperty('--journey-progress', self.progress.toFixed(3))
+      }
+      const trigger = ScrollTrigger.create({
+        trigger: journeyTrack,
+        start: 'top 80%',
+        end: 'bottom 20%',
+        onUpdate: updateProgress,
+        onRefresh: updateProgress,
+      })
+      updateProgress(trigger)
+    }
+  })
+
   responsiveMotion.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
     const steps = gsap.utils.toArray('[data-journey-step]', root)
     const scenes = gsap.utils.toArray('[data-journey-scene]', root)
@@ -21,14 +93,22 @@ export function attachScrollAnimations(root) {
       gsap.to(scenes[activeIndex], {
         autoAlpha: 0,
         y: -12,
-        duration: 0.24,
+        scale: 0.99,
+        duration: 0.28,
         ease: 'power2.out',
         overwrite: 'auto',
       })
-      gsap.fromTo(scenes[nextIndex], { autoAlpha: 0, y: 14 }, {
+      gsap.fromTo(scenes[nextIndex], {
+        autoAlpha: 0,
+        y: 14,
+        scale: 1.015,
+        clipPath: 'inset(0 100% 0 0 round 10px)',
+      }, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.42,
+        scale: 1,
+        clipPath: 'inset(0 0 0 0 round 10px)',
+        duration: 0.52,
         ease: 'power3.out',
         overwrite: 'auto',
       })
@@ -39,8 +119,17 @@ export function attachScrollAnimations(root) {
       activeIndex = nextIndex
     }
 
-    gsap.set(scenes, { autoAlpha: 0, y: 14 })
-    gsap.set(scenes[activeIndex], { autoAlpha: 1, y: 0 })
+    gsap.set(scenes, {
+      autoAlpha: 0,
+      y: 14,
+      scale: 1,
+      clipPath: 'inset(0 100% 0 0 round 10px)',
+    })
+    gsap.set(scenes[activeIndex], {
+      autoAlpha: 1,
+      y: 0,
+      clipPath: 'inset(0 0 0 0 round 10px)',
+    })
     steps.forEach((step, index) => {
       step.classList.toggle('is-active', index === activeIndex)
       if (index === activeIndex) step.setAttribute('aria-current', 'step')
