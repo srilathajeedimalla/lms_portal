@@ -118,18 +118,37 @@ const learningSteps = [
     title: 'Find your course',
     copy: 'Browse a clear course library and choose what you want to learn next.',
     icon: Search,
+    preview: {
+      label: 'Course library',
+      title: 'Full-stack development',
+      detail: '8 modules · 24 lessons',
+      image: '/images/learning-laptop.webp',
+    },
   },
   {
     number: '02',
     title: 'Learn at your pace',
     copy: 'Watch recorded lessons, save your place, and revisit key ideas.',
     icon: CirclePlay,
+    preview: {
+      label: 'Recorded lesson',
+      title: 'Building your first API',
+      detail: 'Lesson 08 · 12:48',
+      image: '/images/lesson-preview.webp',
+    },
   },
   {
     number: '03',
     title: 'See your progress',
     copy: 'Take a practice test and understand what to work on next.',
     icon: Award,
+    preview: {
+      label: 'Your learning',
+      title: 'A clear view of your progress',
+      detail: 'Full-stack development · 68% complete',
+      image: '/images/learning-path.webp',
+      progress: 68,
+    },
   },
 ]
 
@@ -296,7 +315,7 @@ function CourseCard({ course, onPreview, hidden }) {
   const Icon = course.icon
 
   return (
-    <article className={`course-card course-card--${course.tone}`} data-reveal hidden={hidden}>
+    <article className={`course-card course-card--${course.tone}`} hidden={hidden}>
       <button className="course-card__image" type="button" onClick={onPreview} aria-label={`Preview ${course.title}`}>
         <img src={course.image} alt={course.imageAlt} loading="lazy" />
         <span className="course-card__image-icon"><Icon size={18} aria-hidden="true" /></span>
@@ -314,6 +333,36 @@ function CourseCard({ course, onPreview, hidden }) {
   )
 }
 
+function JourneyPreview({ step }) {
+  return (
+    <div className="journey-preview">
+      <div className="journey-preview__topbar">
+        <span className="journey-preview__brand">
+          <span className="journey-preview__mark"><BookOpen size={13} aria-hidden="true" /></span>
+          Aurelia <b>learn</b>
+        </span>
+        <span className="journey-preview__account">Your learning</span>
+      </div>
+      <div className="journey-preview__image">
+        <img src={step.preview.image} alt="" loading="lazy" />
+        {step.number === '02' && (
+          <span className="journey-preview__play"><Play size={17} fill="currentColor" aria-hidden="true" /></span>
+        )}
+      </div>
+      <div className="journey-preview__content">
+        <span className="journey-preview__label">{step.preview.label}</span>
+        <strong>{step.preview.title}</strong>
+        <span className="journey-preview__detail">{step.preview.detail}</span>
+        {step.preview.progress && (
+          <div className="journey-preview__progress" aria-hidden="true">
+            <span style={{ width: `${step.preview.progress}%` }} />
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function App() {
   const pageRef = useRef(null)
   const dialogRef = useRef(null)
@@ -323,7 +372,9 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState('All courses')
   const [videoOpen, setVideoOpen] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   const [preloaderVisible, setPreloaderVisible] = useState(true)
   const [preloaderLeaving, setPreloaderLeaving] = useState(false)
 
@@ -447,24 +498,10 @@ function App() {
     videoRef.current?.pause()
     setVideoOpen(false)
   }
-  const handleDashboardPointerMove = (event) => {
-    if (reducedMotion || event.pointerType === 'touch') return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    if (!bounds.width || !bounds.height) return
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
-    event.currentTarget.style.setProperty('--dashboard-tilt-x', `${(x * 1.25).toFixed(2)}deg`)
-    event.currentTarget.style.setProperty('--dashboard-tilt-y', `${(-y * 1.25).toFixed(2)}deg`)
-  }
-  const resetDashboardPointer = (event) => {
-    event.currentTarget.style.setProperty('--dashboard-tilt-x', '0deg')
-    event.currentTarget.style.setProperty('--dashboard-tilt-y', '0deg')
-  }
 
   return (
     <div className="site-shell" ref={pageRef}>
       {preloaderVisible && <PortalPreloader leaving={preloaderLeaving} />}
-      <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
@@ -511,15 +548,16 @@ function App() {
               <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
             </div>
 
-            <div
-              className="hero-dashboard-wrap"
-              data-enter
-              onPointerMove={handleDashboardPointerMove}
-              onPointerLeave={resetDashboardPointer}
-            >
+            <div className="hero-dashboard-wrap" data-enter>
               <div className="hero-glow" aria-hidden="true" />
-              <div className="hero-dashboard" id="portal">
-                <PortalDashboard onPreview={openVideo} />
+              <div className="hero-dashboard hero-site-reel">
+                {reducedMotion ? (
+                  <img src="/videos/lms-scroll-poster.jpg" alt="" />
+                ) : (
+                  <video autoPlay muted loop playsInline preload="metadata" poster="/videos/lms-scroll-poster.jpg" aria-hidden="true" tabIndex={-1}>
+                    <source src="/videos/lms-scroll-preview.mp4" type="video/mp4" />
+                  </video>
+                )}
               </div>
             </div>
           </div>
@@ -527,17 +565,17 @@ function App() {
 
         <section className="portal-benefits" aria-label="Portal features">
           <div className="page-wrap benefits-row">
-            <span className="benefits-lead" data-reveal>ONE PORTAL FOR</span>
-            <span data-reveal><BookOpen size={17} aria-hidden="true" /> Courses</span>
-            <span data-reveal><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
-            <span data-reveal><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
-            <span data-reveal><Award size={17} aria-hidden="true" /> Progress reports</span>
+            <span className="benefits-lead">ONE PORTAL FOR</span>
+            <span><BookOpen size={17} aria-hidden="true" /> Courses</span>
+            <span><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
+            <span><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
+            <span><Award size={17} aria-hidden="true" /> Progress reports</span>
           </div>
         </section>
 
         <section className="experience-section" id="experience" aria-labelledby="experience-title">
           <div className="page-wrap experience-grid">
-            <div className="experience-copy" data-reveal>
+            <div className="experience-copy">
               <span className="eyebrow">Learning, without the loose ends</span>
               <h2 id="experience-title">Everything for your next lesson is already in reach.</h2>
               <p>
@@ -546,12 +584,9 @@ function App() {
               </p>
               <a className="text-link" href="#how-it-works">See how it works <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
-            <div className="lesson-story" data-reveal>
-              <div className="lesson-photo">
-                <img data-parallax-image src="/images/study-group.webp" alt="A small study group sharing a lesson on a laptop" loading="lazy" />
-                <button className="lesson-photo__play" type="button" onClick={openVideo} aria-label="Play recorded lesson preview">
-                  <Play size={18} fill="currentColor" aria-hidden="true" />
-                </button>
+            <div className="experience-dashboard">
+              <div className="hero-dashboard" id="portal">
+                <PortalDashboard onPreview={openVideo} />
               </div>
             </div>
           </div>
@@ -559,14 +594,14 @@ function App() {
 
         <section className="courses-section" id="courses" aria-labelledby="courses-title">
           <div className="page-wrap">
-            <div className="section-heading" data-reveal>
+            <div className="section-heading">
               <div>
                 <span className="eyebrow">The course library</span>
                 <h2 id="courses-title">Choose a skill. Start with one lesson.</h2>
               </div>
               <p>Explore a few example learning paths in the Aurelia portal preview.</p>
             </div>
-            <div className="course-filters" role="group" aria-label="Filter courses" data-reveal>
+            <div className="course-filters" role="group" aria-label="Filter courses">
               {courseCategories.map((category) => (
                 <button
                   type="button"
@@ -579,7 +614,7 @@ function App() {
                 </button>
               ))}
             </div>
-            <div className="course-grid" data-reveal-group>
+            <div className="course-grid">
               {courses.map((course) => (
                 <CourseCard
                   course={course}
@@ -593,29 +628,37 @@ function App() {
         </section>
 
         <section className="path-section" id="how-it-works" aria-labelledby="path-title">
-          <div className="page-wrap path-layout">
-            <div className="path-heading" data-reveal>
-              <span className="eyebrow">A simple learning rhythm</span>
-              <h2 id="path-title">A learning path from lesson to progress.</h2>
-              <p>Stay focused on the learning, while the portal keeps each step easy to find.</p>
-              <div className="path-photo" aria-hidden="true">
-                <img src="/images/learning-path.webp" alt="" loading="lazy" />
+          <div className="page-wrap journey-layout">
+            <div className="journey-heading">
+              <div>
+                <span className="eyebrow">A simple learning rhythm</span>
+                <h2 id="path-title">From course choice to clear progress.</h2>
               </div>
-              <a className="button button--secondary" href="#portal">Open portal preview <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <p>Follow one learning path. The preview updates as you move through each step.</p>
             </div>
-            <div className="learning-path">
-              <span className="learning-path__track" aria-hidden="true"><i className="learning-path__progress" /></span>
-              {learningSteps.map(({ number, title, copy, icon: Icon }) => (
-                <article className="path-step" data-reveal key={number}>
-                  <span className="path-step__number">{number}</span>
-                  <span className="path-step__icon"><Icon size={18} aria-hidden="true" /></span>
-                  <div className="path-step__copy">
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
+            <div className="journey-grid">
+              <div className="journey-stage" aria-hidden="true">
+                {learningSteps.map((step) => (
+                  <div className="journey-stage__scene" data-journey-scene key={step.number}>
+                    <JourneyPreview step={step} />
                   </div>
-                  <Check className="path-step__check" size={17} aria-hidden="true" />
-                </article>
-              ))}
+                ))}
+              </div>
+              <div className="journey-chapters">
+                {learningSteps.map(({ number, title, copy, icon: Icon, ...step }) => (
+                  <article className="journey-chapter" data-journey-step key={number}>
+                    <span className="journey-chapter__number">{number}</span>
+                    <span className="journey-chapter__icon"><Icon size={19} aria-hidden="true" /></span>
+                    <div className="journey-chapter__copy">
+                      <h3>{title}</h3>
+                      <p>{copy}</p>
+                    </div>
+                    <div className="journey-chapter__mobile-preview" aria-hidden="true">
+                      <JourneyPreview step={{ number, ...step }} />
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -627,7 +670,7 @@ function App() {
               <div className="closing-art__ring closing-art__ring--two" />
               <BookOpen size={42} strokeWidth={1.2} />
             </div>
-            <div className="closing-copy" data-reveal>
+            <div className="closing-copy">
               <span className="eyebrow">Your learning space</span>
               <h2 id="closing-title">Your next lesson is one click away.</h2>
               <p>Explore the portal and see how a more connected learning day can feel.</p>

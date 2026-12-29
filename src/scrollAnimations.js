@@ -4,93 +4,55 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 export function attachScrollAnimations(root) {
-  const context = gsap.context(() => {
-    const revealItems = gsap.utils.toArray('[data-reveal]:not([hidden])', root)
-    const pendingRevealItems = revealItems.filter((element) => element.getBoundingClientRect().top > window.innerHeight)
-    if (pendingRevealItems.length) {
-      gsap.set(pendingRevealItems, { autoAlpha: 0, y: 34, filter: 'blur(6px)' })
-      ScrollTrigger.batch(pendingRevealItems, {
-        start: 'top 82%',
-        once: true,
-        interval: 0.12,
-        batchMax: 3,
-        onEnter: (elements) => gsap.to(elements, {
-          autoAlpha: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          duration: 0.88,
-          stagger: 0.13,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        }),
-        onEnterBack: (elements) => gsap.to(elements, {
-          autoAlpha: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          duration: 0.72,
-          stagger: 0.1,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        }),
-      })
-    }
-
-    const path = root.querySelector('.learning-path')
-    const progressFill = root.querySelector('.learning-path__progress')
-    if (path && progressFill) {
-      gsap.fromTo(progressFill, { scaleY: 0 }, {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: path,
-          start: 'top 70%',
-          end: 'bottom 60%',
-          scrub: 0.65,
-        },
-      })
-    }
-
-    const parallaxImage = root.querySelector('[data-parallax-image]')
-    if (parallaxImage) {
-      gsap.fromTo(parallaxImage, { scale: 1.04, yPercent: 3 }, {
-        scale: 1.11,
-        yPercent: -9,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: parallaxImage.closest('.lesson-story'),
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.65,
-        },
-      })
-    }
-
-    const scrollProgress = root.querySelector('.scroll-progress__bar')
-    if (scrollProgress) {
-      ScrollTrigger.create({
-        start: 0,
-        end: 'max',
-        onUpdate: (self) => gsap.set(scrollProgress, { scaleX: self.progress }),
-      })
-    }
-  }, root)
-
   const responsiveMotion = gsap.matchMedia()
-  responsiveMotion.add('(min-width: 900px)', () => {
-    const dashboard = root.querySelector('.hero-dashboard')
-    const hero = root.querySelector('.hero')
-    if (!dashboard || !hero) return undefined
+  responsiveMotion.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
+    const steps = gsap.utils.toArray('[data-journey-step]', root)
+    const scenes = gsap.utils.toArray('[data-journey-scene]', root)
 
-    gsap.to(dashboard, {
-      y: -44,
-      rotateX: 1.25,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.7,
-      },
+    if (!steps.length || steps.length !== scenes.length) return undefined
+
+    let activeIndex = steps.reduce((currentIndex, step, index) => (
+      step.getBoundingClientRect().top < window.innerHeight * 0.58 ? index : currentIndex
+    ), 0)
+
+    const activateStep = (nextIndex) => {
+      if (nextIndex === activeIndex) return
+
+      gsap.to(scenes[activeIndex], {
+        autoAlpha: 0,
+        y: -12,
+        duration: 0.24,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+      gsap.fromTo(scenes[nextIndex], { autoAlpha: 0, y: 14 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.42,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+      steps[activeIndex].classList.remove('is-active')
+      steps[activeIndex].removeAttribute('aria-current')
+      steps[nextIndex].classList.add('is-active')
+      steps[nextIndex].setAttribute('aria-current', 'step')
+      activeIndex = nextIndex
+    }
+
+    gsap.set(scenes, { autoAlpha: 0, y: 14 })
+    gsap.set(scenes[activeIndex], { autoAlpha: 1, y: 0 })
+    steps.forEach((step, index) => {
+      step.classList.toggle('is-active', index === activeIndex)
+      if (index === activeIndex) step.setAttribute('aria-current', 'step')
+      else step.removeAttribute('aria-current')
+
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 58%',
+        end: 'bottom 42%',
+        onEnter: () => activateStep(index),
+        onEnterBack: () => activateStep(index),
+      })
     })
     return undefined
   })
@@ -100,7 +62,6 @@ export function attachScrollAnimations(root) {
   return {
     refresh: () => ScrollTrigger.refresh(),
     cleanup: () => {
-      context.revert()
       responsiveMotion.revert()
     },
   }
