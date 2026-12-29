@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { CareerScrollStory } from './components/CareerScrollStory'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -565,6 +566,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <CareerScrollStory />
 
         <section className="portal-benefits" aria-label="Portal features">
           <div className="page-wrap benefits-row">

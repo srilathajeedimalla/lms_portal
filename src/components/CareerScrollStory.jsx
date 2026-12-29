@@ -185,38 +185,29 @@ export function CareerScrollStory() {
       id="career-transformation"
       aria-label="Student to Professional Employee Scroll Journey"
       style={{
-        paddingBlock: '96px',
-        background: 'linear-gradient(180deg, #ffffff 0%, #f4f8fb 50%, #ffffff 100%)',
-        borderTop: '1px solid rgba(11, 31, 58, 0.08)',
-        borderBottom: '1px solid rgba(11, 31, 58, 0.08)',
+        paddingBlock: 'clamp(56px, 8vw, 96px)',
+        background: 'var(--paper, #ffffff)',
+        borderTop: '1px solid var(--line, rgba(11, 31, 58, 0.08))',
+        borderBottom: '1px solid var(--line, rgba(11, 31, 58, 0.08))',
       }}
     >
-      <div className="page-wrap" style={{ maxWidth: '1200px', marginInline: 'auto', paddingInline: '24px' }}>
-        <div style={{ textAlign: 'center', maxWidth: '680px', marginInline: 'auto', marginBottom: '48px' }}>
-          <p
-            style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: '#0D9488',
-              marginBottom: '10px',
-            }}
-          >
+      <div className="page-wrap">
+        <div style={{ textAlign: 'center', maxWidth: '680px', marginInline: 'auto', marginBottom: '40px' }}>
+          <p className="eyebrow" style={{ marginBottom: '10px' }}>
             SCROLL-DRIVEN TRANSFORMATION
           </p>
           <h2
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
-              fontSize: 'clamp(30px, 4vw, 46px)',
+              fontSize: 'clamp(28px, 4vw, 46px)',
               lineHeight: 1.12,
-              color: '#0B1F3A',
+              color: 'var(--ink, #0B1F3A)',
               margin: 0,
             }}
           >
             From Student to Professional Employee
           </h2>
-          <p style={{ marginTop: '14px', color: '#475569', fontSize: '15px', lineHeight: 1.7 }}>
+          <p style={{ marginTop: '14px', color: 'var(--body, #475569)', fontSize: '15px', lineHeight: 1.7 }}>
             Scroll through the four milestones that turn classroom curiosity into a high-impact
             technology career.
           </p>
