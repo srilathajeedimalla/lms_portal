@@ -7,7 +7,6 @@ import {
   BookOpen,
   BrainCircuit,
   CalendarDays,
-  Check,
   ChevronDown,
   CirclePlay,
   ClipboardCheck,
@@ -23,15 +22,15 @@ import {
   X,
 } from 'lucide-react'
 
-
-
 const currentYear = new Date().getFullYear()
 const lessonVideo = 'https://videos.pexels.com/video-files/3209298/3209298-hd_1920_1080_25fps.mp4'
 
 const navigation = [
-  ['Discover', '#courses'],
-  ['My learning', '#portal'],
-  ['How it works', '#how-it-works'],
+  ['Overview', '#overview'],
+  ['Courses', '#courses'],
+  ['Learning experience', '#learning-experience'],
+  ['How it works', '#journey'],
+  ['About us', '#about'],
 ]
 
 const dashboardTabs = [
@@ -67,99 +66,130 @@ const dashboardViews = {
   },
 }
 
-const courseCategories = ['All courses', 'Development', 'Data & AI', 'Cloud']
+const courseCategories = ['All courses', 'Technology', 'Programming', 'Data Science', 'Web Development']
 
 const courses = [
   {
     title: 'Full-stack development',
-    category: 'Development',
+    category: 'Web Development',
     description: 'Build modern web experiences from interface to API.',
     detail: '8 modules · 24 lessons',
     image: '/images/learning-laptop.webp',
     imageAlt: 'Learner working on a laptop in a bright study space',
     icon: Code2,
-    tone: 'forest',
   },
   {
     title: 'Python for practical problem-solving',
-    category: 'Development',
+    category: 'Programming',
     description: 'Start with the essentials, then turn ideas into useful tools.',
     detail: '6 modules · 18 lessons',
     image: '/images/classroom.webp',
     imageAlt: 'A modern classroom prepared for a learning session',
     icon: BrainCircuit,
-    tone: 'sage',
   },
   {
     title: 'Data analytics foundations',
-    category: 'Data & AI',
+    category: 'Data Science',
     description: 'Read data, uncover patterns, and tell a clearer story.',
     detail: '5 modules · 16 lessons',
     image: '/images/data-analytics.webp',
     imageAlt: 'A laptop displaying charts and data visualizations',
     icon: FileText,
-    tone: 'clay',
   },
   {
     title: 'Cloud computing essentials',
-    category: 'Cloud',
+    category: 'Technology',
     description: 'Understand the building blocks behind dependable services.',
     detail: '4 modules · 12 lessons',
     image: '/images/cloud-network.webp',
     imageAlt: 'A digital globe representing connected cloud services',
     icon: Cloud,
-    tone: 'gold',
   },
 ]
 
 const learningSteps = [
   {
     number: '01',
-    title: 'Find your course',
-    copy: 'Browse a clear course library and choose what you want to learn next.',
+    title: 'Discover',
+    copy: 'Explore courses and identify the skills you want to build next.',
     icon: Search,
-    preview: {
-      label: 'Course library',
-      title: 'Full-stack development',
-      detail: '8 modules · 24 lessons',
-      image: '/images/learning-laptop.webp',
-    },
+    image: '/images/learning-laptop.webp',
+    imageAlt: 'Learner exploring a course on a laptop',
+    color: 'lilac',
   },
   {
     number: '02',
-    title: 'Learn at your pace',
-    copy: 'Watch recorded lessons, save your place, and revisit key ideas.',
+    title: 'Learn',
+    copy: 'Move through structured lessons and return to ideas when you need them.',
     icon: CirclePlay,
-    preview: {
-      label: 'Recorded lesson',
-      title: 'Building your first API',
-      detail: 'Lesson 08 · 12:48',
-      image: '/images/lesson-preview.webp',
-    },
+    image: '/images/lesson-preview.webp',
+    imageAlt: 'A recorded lesson ready to play',
+    color: 'blue',
   },
   {
     number: '03',
-    title: 'See your progress',
-    copy: 'Take a practice test and understand what to work on next.',
+    title: 'Practice',
+    copy: 'Apply new ideas in assignments, activities, and practical projects.',
+    icon: ClipboardCheck,
+    image: '/images/study-group.webp',
+    imageAlt: 'Learners working together on a project',
+    color: 'peach',
+  },
+  {
+    number: '04',
+    title: 'Achieve',
+    copy: 'See your progress, mark milestones, and choose what to learn next.',
     icon: Award,
-    preview: {
-      label: 'Your learning',
-      title: 'A clear view of your progress',
-      detail: 'Full-stack development · 68% complete',
-      image: '/images/learning-path.webp',
-      progress: 68,
-    },
+    image: '/images/learning-path.webp',
+    imageAlt: 'A visual learning path with progress markers',
+    color: 'lavender',
+  },
+]
+
+const experienceChapters = [
+  {
+    number: '01',
+    title: 'Structured video lessons',
+    copy: 'Pick up a class where you left off, then revisit the ideas that matter.',
+    label: 'RECORDED LESSON · 12:48',
+    image: '/images/lesson-preview.webp',
+    imageAlt: 'Recorded lesson preview',
+    icon: CirclePlay,
+  },
+  {
+    number: '02',
+    title: 'Resources within reach',
+    copy: 'Keep reading, reference material, and course notes close to each lesson.',
+    label: 'COURSE MATERIALS · REFERENCE',
+    image: '/images/classroom.webp',
+    imageAlt: 'A prepared learning space',
+    icon: FileText,
+  },
+  {
+    number: '03',
+    title: 'Practice with purpose',
+    copy: 'Use short assessments and practical work to turn ideas into skills.',
+    label: 'PRACTICE · ASSIGNMENT',
+    image: '/images/study-group.webp',
+    imageAlt: 'Learners collaborating on an assignment',
+    icon: ClipboardCheck,
+  },
+  {
+    number: '04',
+    title: 'Progress you can understand',
+    copy: 'See how far you have come and choose a useful next step.',
+    label: 'LEARNING JOURNEY · SAMPLE',
+    image: '/images/learning-path.webp',
+    imageAlt: 'A visual learning path with progress markers',
+    icon: Award,
   },
 ]
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="Aurelia Learning Portal, home">
+    <a className="brand" href="#overview" aria-label="Aurelia Learning Portal, home">
       <span className="brand__mark" aria-hidden="true"><BookOpen size={19} strokeWidth={2} /></span>
-      <span className="brand__name">
-        <strong>Aurelia</strong>
-        <small>Learning Portal</small>
-      </span>
+      <span className="brand__name"><strong>Aurelia</strong><small>Learning Portal</small></span>
     </a>
   )
 }
@@ -195,13 +225,10 @@ function PortalDashboard({ onPreview }) {
         </div>
         <div className="portal-topbar__tools">
           <div className="portal-search"><Search size={14} aria-hidden="true" /><span>Search learning</span><kbd>⌘ K</kbd></div>
-          <span className="portal-icon-button" aria-hidden="true">
-            <Bell size={16} aria-hidden="true" /><i />
-          </span>
-          <span className="avatar avatar--small" aria-label="Alex Chen profile">AC</span>
+          <span className="portal-icon-button" aria-hidden="true"><Bell size={16} /><i /></span>
+          <span className="avatar avatar--small" aria-label="Sample learner profile">AC</span>
         </div>
       </div>
-
       <div className="portal-layout">
         <aside className="portal-sidebar" aria-label="Portal sections">
           <p className="portal-sidebar__label">WORKSPACE</p>
@@ -227,23 +254,19 @@ function PortalDashboard({ onPreview }) {
           </div>
           <div className="portal-sidebar__profile">
             <span className="avatar">AC</span>
-            <span><b>Alex Chen</b><small>Student account</small></span>
+            <span><b>Alex Chen</b><small>Sample learner</small></span>
             <ChevronDown size={14} aria-hidden="true" />
           </div>
         </aside>
-
         <div className="portal-main">
           <div className="portal-greeting">
             <div>
-              <p className="portal-overline">YOUR LEARNING · OVERVIEW</p>
+              <p className="portal-overline">YOUR LEARNING · SAMPLE PREVIEW</p>
               <p className="portal-greeting__title">{currentView.welcome}</p>
               <p>{currentView.subtitle}</p>
             </div>
-            <span className="portal-date">
-              <CalendarDays size={14} aria-hidden="true" /> This week <ChevronDown size={13} aria-hidden="true" />
-            </span>
+            <span className="portal-date"><CalendarDays size={14} aria-hidden="true" /> This week <ChevronDown size={13} aria-hidden="true" /></span>
           </div>
-
           <div className="portal-content-grid">
             <div className="portal-focus-card">
               <div className="portal-focus-card__heading">
@@ -255,44 +278,28 @@ function PortalDashboard({ onPreview }) {
                   {currentView.progress}{!isAssessment && ' complete'}
                 </span>
               </div>
-              <button
-                className="portal-lesson-image"
-                type="button"
-                onClick={onPreview}
-                aria-label="Play recorded lesson preview"
-              >
+              <button className="portal-lesson-image" type="button" onClick={onPreview} aria-label="Play recorded lesson preview">
                 <img src="/images/lesson-preview.webp" alt="" />
                 <span className="portal-lesson-image__play"><Play size={17} fill="currentColor" aria-hidden="true" /></span>
                 <span className="portal-lesson-image__length"><Clock3 size={12} aria-hidden="true" /> 12:48</span>
                 <span className="portal-lesson-image__type">RECORDED LESSON</span>
               </button>
               <div className="portal-lesson-footer">
-                <div>
-                  <b>{currentView.lesson}</b>
-                  <span>{currentView.note}</span>
-                </div>
+                <div><b>{currentView.lesson}</b><span>{currentView.note}</span></div>
                 <button className="portal-continue" type="button" onClick={onPreview} aria-label="Continue the lesson preview">
                   <ArrowRight size={17} aria-hidden="true" />
                 </button>
               </div>
-              <div className={`portal-progress-track${isAssessment ? ' portal-progress-track--complete' : ''}`} aria-hidden="true">
-                <span />
-              </div>
+              <div className={`portal-progress-track${isAssessment ? ' portal-progress-track--complete' : ''}`} aria-hidden="true"><span /></div>
             </div>
-
             <div className="portal-side-stack">
               <div className="portal-week-card">
-                <div className="portal-mini-heading">
-                  <span>YOUR WEEK</span>
-                  <span aria-hidden="true"><ArrowUpRight size={14} /></span>
-                </div>
+                <div className="portal-mini-heading"><span>YOUR WEEK</span><span aria-hidden="true"><ArrowUpRight size={14} /></span></div>
                 <div className="week-number">04<span>h</span> <small>20m</small></div>
-                <p>Learning time <span>+12% this week</span></p>
-                <div className="week-chart" aria-label="Weekly learning activity chart">
+                <p>Learning time <span>Sample data</span></p>
+                <div className="week-chart" aria-label="Illustrative weekly learning activity">
                   {[34, 52, 40, 78, 60, 92, 48].map((height, index) => (
-                  <span className={index === 5 ? 'is-today' : ''} style={{ '--bar-height': `${height}%`, '--bar-delay': `${index * 70}ms` }} key={index}>
-                      <i />
-                    </span>
+                    <span className={index === 5 ? 'is-today' : ''} style={{ '--bar-height': `${height}%`, '--bar-delay': `${index * 70}ms` }} key={index}><i /></span>
                   ))}
                 </div>
                 <div className="week-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
@@ -311,14 +318,15 @@ function PortalDashboard({ onPreview }) {
   )
 }
 
-function CourseCard({ course, onPreview, hidden }) {
+function CourseCard({ course, onPreview }) {
   const Icon = course.icon
 
   return (
-    <article className={`course-card course-card--${course.tone}`} hidden={hidden}>
+    <article className="course-card">
       <button className="course-card__image" type="button" onClick={onPreview} aria-label={`Preview ${course.title}`}>
         <img src={course.image} alt={course.imageAlt} loading="lazy" />
         <span className="course-card__image-icon"><Icon size={18} aria-hidden="true" /></span>
+        <span className="course-card__image-index" aria-hidden="true">AURELIA / COURSE</span>
         <span className="course-card__play"><Play size={14} fill="currentColor" aria-hidden="true" /></span>
       </button>
       <div className="course-card__body">
@@ -326,40 +334,10 @@ function CourseCard({ course, onPreview, hidden }) {
         <h3>{course.title}</h3>
         <p>{course.description}</p>
         <button className="course-card__link" type="button" onClick={onPreview}>
-          Preview course <ArrowUpRight size={15} aria-hidden="true" />
+          Explore course <ArrowUpRight size={15} aria-hidden="true" />
         </button>
       </div>
     </article>
-  )
-}
-
-function JourneyPreview({ step }) {
-  return (
-    <div className="journey-preview">
-      <div className="journey-preview__topbar">
-        <span className="journey-preview__brand">
-          <span className="journey-preview__mark"><BookOpen size={13} aria-hidden="true" /></span>
-          Aurelia <b>learn</b>
-        </span>
-        <span className="journey-preview__account">Your learning</span>
-      </div>
-      <div className="journey-preview__image">
-        <img src={step.preview.image} alt="" loading="lazy" />
-        {step.number === '02' && (
-          <span className="journey-preview__play"><Play size={17} fill="currentColor" aria-hidden="true" /></span>
-        )}
-      </div>
-      <div className="journey-preview__content">
-        <span className="journey-preview__label">{step.preview.label}</span>
-        <strong>{step.preview.title}</strong>
-        <span className="journey-preview__detail">{step.preview.detail}</span>
-        {step.preview.progress && (
-          <div className="journey-preview__progress" aria-hidden="true">
-            <span style={{ width: `${step.preview.progress}%` }} />
-          </div>
-        )}
-      </div>
-    </div>
   )
 }
 
@@ -367,10 +345,12 @@ function App() {
   const pageRef = useRef(null)
   const dialogRef = useRef(null)
   const videoRef = useRef(null)
+  const galleryRef = useRef(null)
   const scrollRefreshRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState('All courses')
+  const [galleryProgress, setGalleryProgress] = useState(0)
   const [videoOpen, setVideoOpen] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -383,11 +363,7 @@ function App() {
     : courses.filter((course) => course.category === activeCategory)
 
   useEffect(() => {
-    const updateHeader = () => {
-      const next = window.scrollY > 18
-      setScrolled((current) => current === next ? current : next)
-    }
-
+    const updateHeader = () => setScrolled(window.scrollY > 24)
     updateHeader()
     window.addEventListener('scroll', updateHeader, { passive: true })
     return () => window.removeEventListener('scroll', updateHeader)
@@ -490,7 +466,8 @@ function App() {
 
   useEffect(() => {
     scrollRefreshRef.current?.()
-  }, [activeCategory])
+    galleryRef.current?.scrollTo({ left: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [activeCategory, reducedMotion])
 
   const closeMenu = () => setMenuOpen(false)
   const openVideo = () => setVideoOpen(true)
@@ -499,24 +476,33 @@ function App() {
     setVideoOpen(false)
   }
 
+  const updateGalleryProgress = (event) => {
+    const { scrollLeft, scrollWidth, clientWidth } = event.currentTarget
+    const maxScroll = scrollWidth - clientWidth
+    setGalleryProgress(maxScroll > 0 ? scrollLeft / maxScroll : 1)
+  }
+
   return (
     <div className="site-shell" ref={pageRef}>
       {preloaderVisible && <PortalPreloader leaving={preloaderLeaving} />}
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="scroll-progress" aria-hidden="true">
-        <span data-scroll-progress />
-      </div>
+      <div className="scroll-progress" aria-hidden="true"><span data-scroll-progress /></div>
 
       <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
         <div className="page-wrap nav-wrap">
           <Brand />
           <nav className={`primary-nav${menuOpen ? ' primary-nav--open' : ''}`} id="main-navigation" aria-label="Main navigation">
             {navigation.map(([label, href]) => (
-              <a key={href} href={href} onClick={closeMenu}>{label}</a>
+              <a key={href} href={href} onClick={closeMenu} data-nav-link>{label}</a>
             ))}
+            <div className="mobile-nav-actions">
+              <a href="#portal" onClick={closeMenu}>Sign in <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a href="#courses" onClick={closeMenu}>Get started <ArrowRight size={15} aria-hidden="true" /></a>
+            </div>
           </nav>
           <div className="header-actions">
-            <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={15} aria-hidden="true" /></a>
+            <a className="header-signin" href="#portal">Sign in</a>
+            <a className="button button--primary" href="#courses">Get started <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
           <button
             className="menu-toggle"
@@ -532,28 +518,27 @@ function App() {
       </header>
 
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-title" data-enter>
-          <div className="page-wrap hero-inner">
-            <div className="hero-copy" data-enter>
-              <p className="hero-kicker"><span className="live-dot" /> AURELIA LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
-              <h1 id="hero-title" data-enter-title>A clearer way to keep learning.</h1>
-              <p className="hero-lead">
-                Your courses, recorded lessons, assessments, and progress — together in one calm, connected learning space.
-              </p>
+        <section className="editorial-hero" id="overview" aria-labelledby="hero-title">
+          <div className="hero-orbit hero-orbit--large" aria-hidden="true" />
+          <div className="hero-orbit hero-orbit--small" aria-hidden="true" />
+          <div className="page-wrap editorial-hero__inner">
+            <div className="editorial-hero__copy">
+              <p className="hero-kicker"><span className="live-dot" /> LEARNING, WITH ROOM TO GROW <span className="kicker-demo">SAMPLE</span></p>
+              <h1 id="hero-title" className="hero-title">
+                <span className="hero-title-line"><span data-hero-line>Learning Is More</span></span>
+                <span className="hero-title-line"><span data-hero-line>Than Just</span></span>
+                <span className="hero-title-line hero-title-line--accent"><span data-hero-line>Education.</span></span>
+              </h1>
+              <p className="hero-lead">Discover new skills, explore practical knowledge, and build your future with a smarter learning experience.</p>
               <div className="hero-actions">
                 <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="button button--secondary" href="#portal"><Play size={15} aria-hidden="true" /> Open portal preview</a>
+                <a className="button button--secondary" href="#portal">Start learning <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-              <div className="hero-trust">
-                <span><Check size={14} aria-hidden="true" /> Pick up where you left off</span>
-                <span><Check size={14} aria-hidden="true" /> Learn at your own pace</span>
-              </div>
-              <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
+              <p className="hero-note">One thoughtful place for courses, lessons, practice, and progress.</p>
             </div>
-
-            <div className="hero-dashboard-wrap" data-enter>
-              <div className="hero-glow" aria-hidden="true" />
-              <div className="hero-dashboard hero-site-reel">
+            <div className="hero-stage" data-hero-stage>
+              <div className="hero-stage__wash" aria-hidden="true" />
+              <div className="hero-stage__reel">
                 {reducedMotion ? (
                   <img src="/videos/lms-scroll-poster.jpg" alt="" />
                 ) : (
@@ -562,141 +547,333 @@ function App() {
                   </video>
                 )}
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="portal-benefits" aria-label="Portal features">
-          <div className="page-wrap benefits-row">
-            <span className="benefits-lead">ONE PORTAL FOR</span>
-            <span><BookOpen size={17} aria-hidden="true" /> Courses</span>
-            <span><CirclePlay size={17} aria-hidden="true" /> Recorded lessons</span>
-            <span><ClipboardCheck size={17} aria-hidden="true" /> Assessments</span>
-            <span><Award size={17} aria-hidden="true" /> Progress reports</span>
-          </div>
-        </section>
-
-        <section className="experience-section" id="experience" aria-labelledby="experience-title">
-          <div className="page-wrap experience-grid">
-            <div className="experience-copy">
-              <span className="eyebrow">Learning, without the loose ends</span>
-              <h2 id="experience-title">Everything for your next lesson is already in reach.</h2>
-              <p>
-                Move from a recorded class to a quick assessment and back to your course without losing your place.
-                Aurelia keeps the important parts of learning connected.
-              </p>
-              <a className="text-link" href="#how-it-works">See how it works <ArrowRight size={15} aria-hidden="true" /></a>
-            </div>
-            <div className="experience-dashboard">
-              <div className="hero-dashboard" id="portal">
-                <PortalDashboard onPreview={openVideo} />
+              <div className="hero-stage__tile hero-stage__tile--image" data-hero-float>
+                <img src="/images/data-analytics.webp" alt="" fetchPriority="high" />
+                <span>Read the patterns</span>
               </div>
+              <div className="hero-stage__tile hero-stage__tile--lesson" data-hero-float>
+                <span className="hero-stage__lesson-icon"><Play size={13} fill="currentColor" aria-hidden="true" /></span>
+                <span><b>Make time for what matters.</b><small>A lesson at a time</small></span>
+              </div>
+              <div className="hero-stage__edition">AURELIA<br />LEARNING<br /><span>01 — 04</span></div>
+              <span className="hero-stage__caption">A connected learning day, in motion.</span>
             </div>
           </div>
+          <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
+        </section>
+
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="page-wrap">
+            <div className="section-intro about-intro">
+              <div>
+                <span className="eyebrow">Learning that meets you where you are</span>
+                <h2 id="about-title">A New Way to Experience Learning.</h2>
+              </div>
+              <p>Learning is not a straight line. Aurelia brings the lesson, the practice, and the next step into one considered space.</p>
+            </div>
+            <div className="pillar-grid">
+              <article className="pillar">
+                <div className="pillar__image pillar__image--one" data-reveal-image>
+                  <img src="/images/classroom.webp" alt="A prepared classroom for a focused learning session" loading="lazy" />
+                  <span className="pillar__image-mark">A / 01</span>
+                </div>
+                <div className="pillar__body">
+                  <span className="pillar__number">01</span>
+                  <div><h3>Learn at Your Own Pace</h3><p>Access structured courses and make room for learning on your schedule.</p></div>
+                </div>
+              </article>
+              <article className="pillar pillar--offset">
+                <div className="pillar__image pillar__image--two" data-reveal-image>
+                  <img src="/images/study-group.webp" alt="Learners sharing ideas around a project" loading="lazy" />
+                  <span className="pillar__image-mark">A / 02</span>
+                </div>
+                <div className="pillar__body">
+                  <span className="pillar__number">02</span>
+                  <div><h3>Practice What You Learn</h3><p>Build practical knowledge through assignments, activities, and projects.</p></div>
+                </div>
+              </article>
+              <article className="pillar">
+                <div className="pillar__image pillar__image--three" data-reveal-image>
+                  <img src="/images/learning-path.webp" alt="A visual learning path with progress markers" loading="lazy" />
+                  <span className="pillar__image-mark">A / 03</span>
+                </div>
+                <div className="pillar__body">
+                  <span className="pillar__number">03</span>
+                  <div><h3>Track Your Progress</h3><p>Understand your learning journey and find a clear next step.</p></div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <span className="about-section__ghost" aria-hidden="true">LEARN</span>
         </section>
 
         <section className="courses-section" id="courses" aria-labelledby="courses-title">
           <div className="page-wrap">
-            <div className="section-heading">
+            <div className="section-intro courses-intro">
               <div>
-                <span className="eyebrow">The course library</span>
-                <h2 id="courses-title">Choose a skill. Start with one lesson.</h2>
+                <span className="eyebrow">The sample course library</span>
+                <h2 id="courses-title">Explore What You Can Learn.</h2>
               </div>
-              <p>Explore a few example learning paths in the Aurelia portal preview.</p>
+              <p>Browse the four course examples already in this portal preview. Course data is illustrative, not connected to a live catalog.</p>
             </div>
-            <div className="course-filters" role="group" aria-label="Filter courses">
-              {courseCategories.map((category) => (
-                <button
-                  type="button"
-                  className={activeCategory === category ? 'is-active' : ''}
-                  aria-pressed={activeCategory === category}
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
+            <div className="course-controls">
+              <div className="course-filters" role="group" aria-label="Filter sample courses">
+                {courseCategories.map((category) => (
+                  <button
+                    type="button"
+                    className={activeCategory === category ? 'is-active' : ''}
+                    aria-pressed={activeCategory === category}
+                    key={category}
+                    onClick={() => setActiveCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+              <span className="course-count">{String(visibleCourses.length).padStart(2, '0')} / {String(courses.length).padStart(2, '0')} COURSES</span>
             </div>
-            <div className="course-grid">
-              {courses.map((course) => (
-                <CourseCard
-                  course={course}
-                  onPreview={openVideo}
-                  hidden={!visibleCourses.includes(course)}
-                  key={course.title}
-                />
-              ))}
+            <div className="course-rail" ref={galleryRef} onScroll={updateGalleryProgress} tabIndex={0} role="region" aria-label="Sample course gallery">
+              <div className="course-track">
+                {visibleCourses.map((course, index) => (
+                  <div className="course-track__item" key={course.title} style={{ '--course-index': index }}>
+                    <CourseCard course={course} onPreview={openVideo} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="course-rail-footer">
+              <span>Scroll to explore the course previews</span>
+              <div className="course-rail-progress" aria-hidden="true"><span style={{ transform: `scaleX(${galleryProgress})` }} /></div>
+              <span className="course-rail-arrows" aria-hidden="true">← <span>→</span></span>
             </div>
           </div>
         </section>
 
-        <section className="path-section" id="how-it-works" aria-labelledby="path-title">
-          <div className="page-wrap journey-layout">
-            <div className="journey-heading">
+        <section className="analytics-section" aria-labelledby="analytics-title">
+          <div className="page-wrap analytics-wrap">
+            <div className="analytics-heading">
               <div>
-                <span className="eyebrow">A simple learning rhythm</span>
-                <h2 id="path-title">From course choice to clear progress.</h2>
+                <span className="eyebrow">A clearer view of the work</span>
+                <h2 id="analytics-title">See Your Learning Journey in Motion.</h2>
               </div>
-              <p>Follow one learning path. The preview updates as you move through each step.</p>
+              <p>Progress is easier to act on when it is easy to understand.</p>
             </div>
-            <div className="journey-grid">
-              <div className="journey-stage" aria-hidden="true">
-                {learningSteps.map((step) => (
-                  <div className="journey-stage__scene" data-journey-scene key={step.number}>
-                    <JourneyPreview step={step} />
-                  </div>
-                ))}
+            <div className="analytics-board">
+              <div className="analytics-board__header">
+                <span>LEARNING OVERVIEW</span>
+                <span className="sample-stamp"><i /> ILLUSTRATIVE SAMPLE DATA</span>
               </div>
-              <div className="journey-chapters" data-journey-track>
-                <span className="journey-chapters__track" aria-hidden="true"><span /></span>
-                {learningSteps.map(({ number, title, copy, icon: Icon, ...step }) => (
-                  <article className="journey-chapter" data-journey-step key={number}>
-                    <span className="journey-chapter__number">{number}</span>
-                    <span className="journey-chapter__icon"><Icon size={19} aria-hidden="true" /></span>
-                    <div className="journey-chapter__copy">
+              <div className="analytics-metrics">
+                <article className="analytics-metric">
+                  <span className="analytics-metric__label">Courses in this preview</span>
+                  <strong><span data-count="4" data-count-pad="2">04</span></strong>
+                  <small>Across four sample subjects</small>
+                </article>
+                <article className="analytics-metric">
+                  <span className="analytics-metric__label">Active learner profile</span>
+                  <strong><span data-count="1" data-count-pad="2">01</span></strong>
+                  <small>One illustrative student account</small>
+                </article>
+                <article className="analytics-metric">
+                  <span className="analytics-metric__label">Completed lessons</span>
+                  <strong><span data-count="16" data-count-pad="2">16</span></strong>
+                  <small>Example progress, not live data</small>
+                </article>
+                <article className="analytics-metric">
+                  <span className="analytics-metric__label">Learning time this week</span>
+                  <strong>04<em>h</em> 20<em>m</em></strong>
+                  <small>Sample learner dashboard</small>
+                </article>
+              </div>
+              <div className="analytics-visuals">
+                <div className="analytics-chart analytics-chart--bars">
+                  <div className="analytics-chart__top">
+                    <div><span className="analytics-chart__label">WEEKLY ACTIVITY</span><h3>A little progress, every day.</h3></div>
+                    <span className="analytics-chart__period">ILLUSTRATIVE · 7 DAYS</span>
+                  </div>
+                  <div className="activity-chart" role="img" aria-label="Illustrative weekly learning activity chart">
+                    <div className="activity-chart__grid" aria-hidden="true"><i /><i /><i /></div>
+                    <div className="activity-chart__bars">
+                      {[34, 52, 40, 78, 60, 92, 48].map((height, index) => (
+                        <div className={`activity-chart__bar${index === 5 ? ' is-highlighted' : ''}`} key={index}>
+                          <i data-chart-bar style={{ '--bar-height': `${height}%` }} />
+                          <span>{['M', 'T', 'W', 'T', 'F', 'S', 'S'][index]}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="analytics-chart analytics-chart--progress">
+                  <div className="analytics-chart__top">
+                    <div><span className="analytics-chart__label">COURSE PROGRESS</span><h3>Full-stack development</h3></div>
+                    <span className="analytics-chart__period">SAMPLE ACCOUNT</span>
+                  </div>
+                  <div className="progress-chart">
+                    <div className="progress-ring">
+                      <svg viewBox="0 0 120 120" role="img" aria-label="Sample course progress: 68 percent">
+                        <circle className="progress-ring__track" cx="60" cy="60" r="49" />
+                        <circle className="progress-ring__value" cx="60" cy="60" r="49" data-progress-ring="68" />
+                      </svg>
+                      <div><strong><span data-count="68">68</span>%</strong><small>complete</small></div>
+                    </div>
+                    <div className="progress-chart__detail">
+                      <span><i className="progress-dot progress-dot--violet" />Lessons and practice</span>
+                      <span><i className="progress-dot progress-dot--blue" />Next up: lesson 08</span>
+                      <div className="progress-chart__line" aria-hidden="true"><span /></div>
+                      <small>Illustrative learner progress</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="analytics-board__foot"><span>Designed to make next steps visible.</span><span>Values shown are sample data.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="journey-section" id="journey" aria-labelledby="journey-title">
+          <div className="page-wrap journey-heading">
+            <div>
+              <span className="eyebrow">A path with a next step</span>
+              <h2 id="journey-title">From Your First Lesson to Your Next Achievement.</h2>
+            </div>
+            <p>One connected journey. Four moments that turn curiosity into confidence.</p>
+          </div>
+          <div className="journey-pin" data-journey-pin>
+            <div className="journey-track" data-journey-track>
+              {learningSteps.map(({ number, title, copy, icon: Icon, image, imageAlt, color }) => (
+                <article className={`journey-step journey-step--${color}`} data-journey-step key={number}>
+                  <div className="journey-step__copy">
+                    <span className="journey-step__number">{number} <i /> JOURNEY</span>
+                    <Icon className="journey-step__icon" size={25} strokeWidth={1.5} aria-hidden="true" />
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                    <span className="journey-step__more">AURELIA LEARNING PATH <ArrowRight size={14} aria-hidden="true" /></span>
+                  </div>
+                  <div className="journey-step__visual">
+                    <img src={image} alt={imageAlt} loading="lazy" />
+                    <span className="journey-step__image-index">{number} / 04</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="journey-progress" aria-hidden="true">
+              <span className="journey-progress__line"><i data-journey-progress /></span>
+              <span className="journey-progress__label">01 <i /> 04</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="experience-section" id="learning-experience" aria-labelledby="experience-title">
+          <div className="page-wrap">
+            <div className="section-intro experience-intro">
+              <div>
+                <span className="eyebrow">Designed around the way learning happens</span>
+                <h2 id="experience-title">Everything You Need to Keep Moving Forward.</h2>
+              </div>
+              <p>Lessons, resources, and practice work together—so the next useful step is never far away.</p>
+            </div>
+            <div className="experience-story">
+              <div className="experience-story__sticky">
+                <div className="experience-visuals">
+                  {experienceChapters.map(({ number, title, label, image, imageAlt, icon: Icon }) => (
+                    <div className="experience-visual" data-experience-visual key={number}>
+                      <img src={image} alt={imageAlt} loading="lazy" />
+                      <div className="experience-visual__shade" />
+                      <span className="experience-visual__index">{number} / 04</span>
+                      <span className="experience-visual__play"><Icon size={19} aria-hidden="true" /></span>
+                      <div className="experience-visual__note"><span>{label}</span><strong>{title}</strong></div>
+                    </div>
+                  ))}
+                  <div className="experience-visual__folio"><BookOpen size={16} aria-hidden="true" /> AURELIA / LEARNING NOTES</div>
+                </div>
+              </div>
+              <div className="experience-chapters">
+                {experienceChapters.map(({ number, title, copy, icon: Icon }) => (
+                  <article className="experience-chapter" data-experience-chapter key={number}>
+                    <span className="experience-chapter__number">{number}</span>
+                    <div className="experience-chapter__copy">
+                      <Icon size={19} aria-hidden="true" />
                       <h3>{title}</h3>
                       <p>{copy}</p>
-                    </div>
-                    <div className="journey-chapter__mobile-preview" aria-hidden="true">
-                      <JourneyPreview step={{ number, ...step }} />
                     </div>
                   </article>
                 ))}
               </div>
             </div>
+            <div className="dashboard-preview" id="portal">
+              <div className="dashboard-preview__intro">
+                <div><span className="eyebrow">Your learning space</span><h3>A clearer view of what comes next.</h3></div>
+                <p>Explore the interactive sample dashboard. Its courses and learner details are illustrative.</p>
+              </div>
+              <div className="dashboard-preview__frame"><PortalDashboard onPreview={openVideo} /></div>
+            </div>
           </div>
         </section>
 
-        <section className="closing-section" id="contact" aria-labelledby="closing-title">
+        <section className="stories-section" aria-labelledby="stories-title">
+          <div className="page-wrap stories-layout">
+            <div className="stories-heading">
+              <span className="eyebrow">An example learner story</span>
+              <h2 id="stories-title">Learning That Moves People Forward.</h2>
+              <p>Every learner brings a different goal. A good learning space helps make the next step feel possible.</p>
+            </div>
+            <article className="sample-story">
+              <div className="sample-story__image">
+                <img src="/images/study-group.webp" alt="Illustrative stock image for the sample learner story" loading="lazy" />
+                <span>ILLUSTRATIVE PROFILE</span>
+              </div>
+              <div className="sample-story__quote">
+                <span className="sample-story__mark" aria-hidden="true">“</span>
+                <blockquote>“I can pick up where I left off, see what is next, and make steady progress one lesson at a time.”</blockquote>
+                <div className="sample-story__byline">
+                  <span className="sample-story__avatar" aria-hidden="true">AC</span>
+                  <span><strong>Alex Chen</strong><small>Sample learner profile · not a real testimonial</small></span>
+                  <span className="sample-story__course"><Award size={16} aria-hidden="true" /> 68% through a sample course</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="closing-section" id="start" aria-labelledby="closing-title">
+          <div className="closing-art" aria-hidden="true">
+            <span className="closing-art__orbit closing-art__orbit--one" />
+            <span className="closing-art__orbit closing-art__orbit--two" />
+            <span className="closing-art__book"><BookOpen size={44} strokeWidth={1.15} /></span>
+            <span className="closing-art__spark closing-art__spark--one" />
+            <span className="closing-art__spark closing-art__spark--two" />
+          </div>
           <div className="page-wrap closing-inner">
-            <div className="closing-art" aria-hidden="true">
-              <div className="closing-art__ring closing-art__ring--one" />
-              <div className="closing-art__ring closing-art__ring--two" />
-              <BookOpen size={42} strokeWidth={1.2} />
-            </div>
             <div className="closing-copy">
-              <span className="eyebrow">Your learning space</span>
-              <h2 id="closing-title">Your next lesson is one click away.</h2>
-              <p>Explore the portal and see how a more connected learning day can feel.</p>
+              <span className="eyebrow">Keep becoming</span>
+              <h2 id="closing-title">Your Next Chapter Starts Here.</h2>
+              <p>Build new skills, discover new opportunities, and take the next step in your learning journey.</p>
+              <div className="closing-actions">
+                <a className="button button--light" href="#courses">Explore courses <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="closing-link" href="#portal">Join Aurelia <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
             </div>
-            <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={16} aria-hidden="true" /></a>
+            <span className="closing-edition" aria-hidden="true">AURELIA<br />2026 — 01</span>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="page-wrap footer-main">
-          <Brand />
-          <nav aria-label="Footer navigation">
-            <a href="#courses">Courses</a>
-            <a href="#experience">Learning experience</a>
-            <a href="#how-it-works">How it works</a>
-          </nav>
-          <a className="footer-top" href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <div className="page-wrap footer-top">
+          <div className="footer-brand-block">
+            <Brand />
+            <p>A considered learning space for courses, lessons, practice, and progress.</p>
+          </div>
+          <div className="footer-links">
+            <div><span>EXPLORE</span><a href="#about">About Aurelia</a><a href="#courses">Courses</a><a href="#journey">How it works</a></div>
+            <div><span>YOUR LEARNING</span><a href="#learning-experience">Learning experience</a><a href="#portal">Student portal preview</a><a href="#start">Get started</a></div>
+          </div>
+          <a className="footer-signin" href="#portal">Sign in <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
         <div className="page-wrap footer-bottom">
           <span>© {currentYear} Aurelia Learning Portal</span>
-          <span>Photos & lesson preview: Unsplash and Pexels</span>
+          <span>Sample learning experience · Course and learner data are illustrative.</span>
+          <a href="#overview">Back to top ↑</a>
         </div>
       </footer>
 
