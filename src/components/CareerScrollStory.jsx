@@ -14,7 +14,7 @@ const STAGES = [
       'You arrive with ambition and curiosity—building your foundation in Python, core logic, and structured problem solving.',
     badge: 'Foundation Track',
     icon: BookOpen,
-    color: '#38BDF8',
+    color: '#287A70',
   },
   {
     step: '02',
@@ -24,7 +24,7 @@ const STAGES = [
       'Through Full Stack, AI & Machine Learning, and Cloud labs, theory turns into deployed applications and a live GitHub portfolio.',
     badge: 'Studio Projects',
     icon: Code2,
-    color: '#14B8A6',
+    color: '#D85D3F',
   },
   {
     step: '03',
@@ -34,7 +34,7 @@ const STAGES = [
       '1-on-1 mock interviews, executive communication coaching, and architecture reviews sharpen your confidence.',
     badge: 'Career Readiness',
     icon: Award,
-    color: '#0D9488',
+    color: '#A9422C',
   },
   {
     step: '04',
@@ -44,17 +44,18 @@ const STAGES = [
       'You step into your new role—equipped with production skills, industry mentorship, and measurable career growth.',
     badge: 'Hired & Thriving',
     icon: Briefcase,
-    color: '#0B1F3A',
+    color: '#172D35',
   },
 ];
 
 function drawScrollCinema(ctx, width, height, p) {
   ctx.clearRect(0, 0, width, height);
 
-  // Soft editorial paper background
+  // Editorial paper background that follows the LMS palette
   const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#F8FAFC');
-  bg.addColorStop(1, '#E0F2FE');
+  bg.addColorStop(0, '#FFF8F3');
+  bg.addColorStop(0.55, '#F4DED6');
+  bg.addColorStop(1, '#DCECE6');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
@@ -65,7 +66,7 @@ function drawScrollCinema(ctx, width, height, p) {
   for (let i = 0; i < 3; i++) {
     ctx.beginPath();
     ctx.arc(cx, cy, 70 + i * 42 + Math.sin(p * Math.PI * 2 + i) * 6, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(20, 184, 166, ${0.14 - i * 0.03})`;
+    ctx.strokeStyle = `rgba(40, 122, 112, ${0.18 - i * 0.035})`;
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -81,14 +82,14 @@ function drawScrollCinema(ctx, width, height, p) {
     ctx.save();
     ctx.translate(tx, ty);
     ctx.rotate(Math.sin(p * 4 + i) * 0.08);
-    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#0B1F3A' : '#FFFFFF';
-    ctx.shadowColor = 'rgba(11, 31, 58, 0.1)';
+    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#172D35' : '#FFF9F5';
+    ctx.shadowColor = 'rgba(23, 45, 53, 0.12)';
     ctx.shadowBlur = 14;
     ctx.beginPath();
     ctx.roundRect(-38, -14, 76, 28, 14);
     ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#2DD4BF' : '#0B1F3A';
+    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#F4DED6' : '#172D35';
     ctx.font = '600 11px "DM Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -102,14 +103,14 @@ function drawScrollCinema(ctx, width, height, p) {
 
   // Shoulders / Attire morphs from casual hoodie (#38BDF8) to tailored blazer (#0B1F3A)
   const isPro = p > 0.55;
-  ctx.fillStyle = isPro ? '#0B1F3A' : '#38BDF8';
+  ctx.fillStyle = isPro ? '#172D35' : '#287A70';
   ctx.beginPath();
   ctx.roundRect(-42, 16, 84, 52, [24, 24, 8, 8]);
   ctx.fill();
 
   // Tie / Collar accent when Professional
   if (isPro) {
-    ctx.fillStyle = '#14B8A6';
+    ctx.fillStyle = '#D85D3F';
     ctx.beginPath();
     ctx.moveTo(0, 18);
     ctx.lineTo(-6, 46);
@@ -120,14 +121,14 @@ function drawScrollCinema(ctx, width, height, p) {
   }
 
   // Head
-  ctx.fillStyle = '#FDE68A';
+  ctx.fillStyle = '#DDB783';
   ctx.beginPath();
   ctx.arc(0, -10, 24, 0, Math.PI * 2);
   ctx.fill();
 
   // Graduation / Achievement Halo at 100%
   if (p > 0.75) {
-    ctx.strokeStyle = '#14B8A6';
+    ctx.strokeStyle = '#D85D3F';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(0, -10, 32, 0, Math.PI * 2);
@@ -160,6 +161,23 @@ export function CareerScrollStory() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        sectionRef.current.querySelectorAll('[data-career-reveal]'),
+        { y: 28, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        },
+      );
+
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: 'top 25%',
@@ -186,28 +204,28 @@ export function CareerScrollStory() {
       aria-label="Student to Professional Employee Scroll Journey"
       style={{
         paddingBlock: 'clamp(56px, 8vw, 96px)',
-        background: 'var(--paper, #ffffff)',
-        borderTop: '1px solid var(--line, rgba(11, 31, 58, 0.08))',
-        borderBottom: '1px solid var(--line, rgba(11, 31, 58, 0.08))',
+        background: 'var(--paper, #FFF8F3)',
+        borderTop: '1px solid var(--line, #D8D3C7)',
+        borderBottom: '1px solid var(--line, #D8D3C7)',
       }}
     >
       <div className="page-wrap">
-        <div style={{ textAlign: 'center', maxWidth: '680px', marginInline: 'auto', marginBottom: '40px' }}>
+        <div data-career-reveal style={{ textAlign: 'center', maxWidth: '680px', marginInline: 'auto', marginBottom: '40px' }}>
           <p className="eyebrow" style={{ marginBottom: '10px' }}>
             SCROLL-DRIVEN TRANSFORMATION
           </p>
           <h2
             style={{
-              fontFamily: "'Fraunces', Georgia, serif",
+              fontFamily: "'Manrope', 'DM Sans', sans-serif",
               fontSize: 'clamp(28px, 4vw, 46px)',
               lineHeight: 1.12,
-              color: 'var(--ink, #0B1F3A)',
+              color: 'var(--ink, #172D35)',
               margin: 0,
             }}
           >
             From Student to Professional Employee
           </h2>
-          <p style={{ marginTop: '14px', color: 'var(--body, #475569)', fontSize: '15px', lineHeight: 1.7 }}>
+          <p style={{ marginTop: '14px', color: 'var(--body, #536368)', fontSize: '15px', lineHeight: 1.7 }}>
             Scroll through the four milestones that turn classroom curiosity into a high-impact
             technology career.
           </p>
@@ -215,20 +233,22 @@ export function CareerScrollStory() {
 
         {/* Scroll Progress Track */}
         <div
+          data-career-reveal
           style={{
             height: '4px',
             width: '100%',
-            background: '#E2E8F0',
+            background: '#DDD5CF',
             borderRadius: '999px',
             overflow: 'hidden',
             marginBottom: '36px',
           }}
         >
           <div
+            data-career-reveal
             style={{
               height: '100%',
               width: `${Math.max(8, progress * 100)}%`,
-              background: 'linear-gradient(90deg, #38BDF8, #14B8A6, #0B1F3A)',
+              background: 'linear-gradient(90deg, #287A70, #D85D3F, #172D35)',
               transition: 'width 0.15s ease-out',
             }}
           />
@@ -248,9 +268,9 @@ export function CareerScrollStory() {
               position: 'relative',
               borderRadius: '28px',
               overflow: 'hidden',
-              background: '#ffffff',
-              border: '1px solid rgba(11, 31, 58, 0.1)',
-              boxShadow: '0 24px 60px rgba(11, 31, 58, 0.08)',
+              background: '#FFF9F5',
+              border: '1px solid #D8D3C7',
+              boxShadow: '0 24px 60px rgba(23, 45, 53, 0.12)',
             }}
           >
             <canvas
@@ -268,14 +288,14 @@ export function CareerScrollStory() {
                     borderRadius: '999px',
                     fontSize: '11px',
                     fontWeight: 600,
-                    background: 'rgba(20, 184, 166, 0.12)',
-                    color: '#0D9488',
+                    background: '#F4DED6',
+                    color: '#A9422C',
                   }}
                 >
                   <Sparkles size={13} />
                   {current.badge}
                 </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#94A3B8' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#748078' }}>
                   STAGE {current.step} / 04
                 </span>
               </div>
@@ -295,19 +315,19 @@ export function CareerScrollStory() {
                 >
                   <Icon size={20} />
                 </div>
-                <h3 style={{ margin: 0, fontSize: '21px', fontFamily: "'Fraunces', Georgia, serif", color: '#0B1F3A' }}>
+                <h3 style={{ margin: 0, fontSize: '21px', fontFamily: "'Manrope', 'DM Sans', sans-serif", color: '#172D35' }}>
                   {current.title}
                 </h3>
               </div>
 
-              <p style={{ margin: '12px 0 0', fontSize: '14px', lineHeight: 1.65, color: '#475569' }}>
+              <p style={{ margin: '12px 0 0', fontSize: '14px', lineHeight: 1.65, color: '#536368' }}>
                 {current.description}
               </p>
             </div>
           </div>
 
           {/* Right: 4-Step Editorial Cards */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div data-career-reveal style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {STAGES.map((stage, idx) => {
               const isActive = idx === activeStage;
               return (
@@ -322,9 +342,9 @@ export function CareerScrollStory() {
                     textAlign: 'left',
                     padding: '18px 22px',
                     borderRadius: '18px',
-                    border: isActive ? '1.5px solid #14B8A6' : '1px solid #E2E8F0',
-                    background: isActive ? '#ffffff' : 'rgba(255,255,255,0.65)',
-                    boxShadow: isActive ? '0 12px 30px rgba(20, 184, 166, 0.12)' : 'none',
+                    border: isActive ? '1.5px solid #D85D3F' : '1px solid #D8D3C7',
+                    background: isActive ? '#FFF9F5' : 'rgba(255,249,245,0.65)',
+                    boxShadow: isActive ? '0 12px 30px rgba(216,93,63,0.14)' : 'none',
                     cursor: 'pointer',
                     transition: 'all 0.25s ease',
                     display: 'flex',
@@ -334,10 +354,10 @@ export function CareerScrollStory() {
                   }}
                 >
                   <div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: isActive ? '#0D9488' : '#94A3B8' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: isActive ? '#A9422C' : '#748078' }}>
                       {stage.step} · {stage.role}
                     </span>
-                    <div style={{ fontSize: '16px', fontWeight: 600, color: '#0B1F3A', marginTop: '2px' }}>
+                    <div style={{ fontSize: '16px', fontWeight: 600, color: '#172D35', marginTop: '2px' }}>
                       {stage.title}
                     </div>
                   </div>
@@ -346,7 +366,7 @@ export function CareerScrollStory() {
                       width: '10px',
                       height: '10px',
                       borderRadius: '50%',
-                      background: isActive ? '#14B8A6' : '#CBD5E1',
+                      background: isActive ? '#D85D3F' : '#C9C1BA',
                       flexShrink: 0,
                     }}
                   />

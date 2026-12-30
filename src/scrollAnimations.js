@@ -21,6 +21,71 @@ export function attachScrollAnimations(root) {
       })
     }
 
+    const hero = root.querySelector('.hero')
+    const heroCopy = root.querySelector('.hero-copy')
+    const heroDashboard = root.querySelector('.hero-dashboard')
+    if (hero && heroCopy && heroDashboard) {
+      gsap.to(heroCopy, {
+        y: -38,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8,
+        },
+      })
+      gsap.to(heroDashboard, {
+        y: 58,
+        scale: 1.025,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.9,
+        },
+      })
+    }
+
+    const courseCards = gsap.utils.toArray('.course-card', root)
+    if (courseCards.length) {
+      gsap.fromTo(courseCards, {
+        y: 34,
+        autoAlpha: 0,
+      }, {
+        y: 0,
+        autoAlpha: 1,
+        stagger: 0.09,
+        duration: 0.55,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.course-grid',
+          start: 'top 86%',
+          once: true,
+        },
+      })
+    }
+
+    const closing = root.querySelector('.closing-section')
+    const closingArt = root.querySelector('.closing-art')
+    if (closing && closingArt) {
+      gsap.fromTo(closingArt, {
+        y: 28,
+        rotation: -8,
+      }, {
+        y: -12,
+        rotation: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: closing,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.7,
+        },
+      })
+    }
+
     const experienceSection = root.querySelector('.experience-section')
     const dashboard = root.querySelector('.experience-dashboard .hero-dashboard')
     if (experienceSection && dashboard) {
