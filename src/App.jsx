@@ -28,11 +28,48 @@ import {
 
 const currentYear = new Date().getFullYear()
 const lessonVideo = 'https://videos.pexels.com/video-files/3209298/3209298-hd_1920_1080_25fps.mp4'
+const isHeroPreview = new URLSearchParams(window.location.search).get('hero-preview') === '1'
 
 const navigation = [
-  ['Discover', '#courses'],
-  ['My learning', '#portal'],
+  ['Overview', '#top'],
+  ['Courses', '#courses'],
+  ['Learning experience', '#experience'],
   ['How it works', '#how-it-works'],
+  ['About us', '#about'],
+]
+
+const overviewPillars = [
+  {
+    number: '01',
+    title: 'Learn at your own pace',
+    copy: 'Return to lessons when it suits you and keep the important ideas close.',
+    image: '/images/learning-laptop.webp',
+  },
+  {
+    number: '02',
+    title: 'Practice what you learn',
+    copy: 'Turn explanations into work through guided assignments and projects.',
+    image: '/images/lesson-preview.webp',
+  },
+  {
+    number: '03',
+    title: 'Understand your progress',
+    copy: 'See completed lessons, upcoming work, and practice feedback in one place.',
+    image: '/images/learning-path.webp',
+  },
+]
+
+const sampleTestimonials = [
+  {
+    quote: 'The course structure made it easier to focus on one useful skill at a time.',
+    name: 'Sample learner',
+    course: 'Full-stack development',
+  },
+  {
+    quote: 'Seeing my practice progress alongside the next lesson kept the experience clear.',
+    name: 'Sample learner',
+    course: 'Data analytics foundations',
+  },
 ]
 
 const dashboardTabs = [
@@ -155,10 +192,10 @@ const learningSteps = [
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="Aurelia Learning Portal, home">
+    <a className="brand" href="#top" aria-label="Veltisys Learning Portal, home">
       <span className="brand__mark" aria-hidden="true"><BookOpen size={19} strokeWidth={2} /></span>
       <span className="brand__name">
-        <strong>Aurelia</strong>
+        <strong>Veltisys</strong>
         <small>Learning Portal</small>
       </span>
     </a>
@@ -174,7 +211,7 @@ function PortalPreloader({ leaving }) {
           <span className="portal-preloader__mark"><BookOpen size={25} strokeWidth={1.8} /></span>
           <span className="portal-preloader__spark" />
         </div>
-        <p className="portal-preloader__brand">Aurelia <span>Learning Portal</span></p>
+        <p className="portal-preloader__brand">Veltisys <span>Learning Portal</span></p>
         <p className="portal-preloader__message">Preparing your learning space</p>
         <div className="portal-preloader__track" aria-hidden="true"><span /></div>
       </div>
@@ -192,7 +229,7 @@ function PortalDashboard({ onPreview }) {
       <div className="portal-topbar">
         <div className="portal-window-brand">
           <span className="portal-window-brand__mark"><BookOpen size={14} aria-hidden="true" /></span>
-          <span>Aurelia <b>learn</b></span>
+          <span>Veltisys <b>learn</b></span>
         </div>
         <div className="portal-topbar__tools">
           <div className="portal-search"><Search size={14} aria-hidden="true" /><span>Search learning</span><kbd>⌘ K</kbd></div>
@@ -340,7 +377,7 @@ function JourneyPreview({ step }) {
       <div className="journey-preview__topbar">
         <span className="journey-preview__brand">
           <span className="journey-preview__mark"><BookOpen size={13} aria-hidden="true" /></span>
-          Aurelia <b>learn</b>
+          Veltisys <b>learn</b>
         </span>
         <span className="journey-preview__account">Your learning</span>
       </div>
@@ -364,6 +401,95 @@ function JourneyPreview({ step }) {
   )
 }
 
+function EditorialOverview() {
+  return (
+    <section className="editorial-overview" id="about" aria-labelledby="overview-title">
+      <div className="page-wrap">
+        <div className="editorial-overview__heading">
+          <span className="eyebrow">A new way to experience learning</span>
+          <h2 id="overview-title">Less searching. More meaningful progress.</h2>
+          <p>
+            Veltisys brings courses, recorded lessons, practice, and progress into one clear
+            learning rhythm.
+          </p>
+        </div>
+        <div className="overview-pillars">
+          {overviewPillars.map((pillar) => (
+            <article className="overview-pillar" key={pillar.number}>
+              <span className="overview-pillar__number">{pillar.number}</span>
+              <div className="overview-pillar__image">
+                <img src={pillar.image} alt="" loading="lazy" />
+              </div>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function LearningAnalytics() {
+  return (
+    <section className="learning-analytics" aria-labelledby="analytics-title">
+      <div className="page-wrap learning-analytics__grid">
+        <div className="learning-analytics__copy">
+          <span className="eyebrow">Illustrative learner analytics</span>
+          <h2 id="analytics-title">See the learning journey in motion.</h2>
+          <p>
+            The chart and counters show how a sample learner dashboard could summarize activity.
+            They are examples, not live platform statistics.
+          </p>
+          <div className="learning-analytics__metrics">
+            <div><strong>24</strong><span>Example lessons</span></div>
+            <div><strong>68%</strong><span>Course progress</span></div>
+            <div><strong>4h 20m</strong><span>Weekly study</span></div>
+          </div>
+        </div>
+        <div className="learning-analytics__board" aria-label="Illustrative learning activity chart">
+          <div className="learning-analytics__board-top">
+            <span>Weekly activity</span>
+            <span>Sample data</span>
+          </div>
+          <div className="learning-analytics__bars">
+            {[38, 62, 46, 82, 58, 92, 72].map((height, index) => (
+              <span key={index}><i style={{ height: `${height}%` }} /></span>
+            ))}
+          </div>
+          <div className="learning-analytics__days">
+            {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => <span key={`${day}-${index}`}>{day}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function StudentStories() {
+  return (
+    <section className="student-stories" aria-labelledby="student-stories-title">
+      <div className="page-wrap">
+        <div className="student-stories__heading">
+          <span className="eyebrow">Sample learner stories</span>
+          <h2 id="student-stories-title">Learning that makes the next step clearer.</h2>
+        </div>
+        <div className="student-stories__grid">
+          {sampleTestimonials.map((story) => (
+            <blockquote key={story.course}>
+              <p>“{story.quote}”</p>
+              <footer>
+                <span>{story.name}</span>
+                <small>{story.course}</small>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function App() {
   const pageRef = useRef(null)
   const dialogRef = useRef(null)
@@ -378,6 +504,50 @@ function App() {
   )
   const [preloaderVisible, setPreloaderVisible] = useState(true)
   const [preloaderLeaving, setPreloaderLeaving] = useState(false)
+
+  useEffect(() => {
+    if (!isHeroPreview) return undefined
+
+    document.documentElement.classList.add('hero-preview-mode')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    const startedAt = performance.now()
+    let frameId
+    let segmentStartedAt = startedAt
+    let segmentDuration = 26000
+    let segmentStart = 0
+    let segmentEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+
+    const animatePreview = (now) => {
+      segmentEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      const elapsed = now - segmentStartedAt
+      const progress = Math.min(1, elapsed / segmentDuration)
+      const eased = progress * progress * (3 - 2 * progress)
+      window.scrollTo({ top: segmentStart + (segmentEnd - segmentStart) * eased, behavior: 'instant' })
+
+      if (progress >= 1) {
+        segmentStart = 0
+        segmentEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+        segmentStartedAt = now + 900
+        segmentDuration = 26000
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+      frameId = window.requestAnimationFrame(animatePreview)
+    }
+
+    const startDelay = window.setTimeout(() => {
+      segmentStart = 0
+      segmentEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      segmentStartedAt = performance.now()
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      frameId = window.requestAnimationFrame(animatePreview)
+    }, 1400)
+
+    return () => {
+      document.documentElement.classList.remove('hero-preview-mode')
+      window.clearTimeout(startDelay)
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [])
 
   const visibleCourses = activeCategory === 'All courses'
     ? courses
@@ -536,7 +706,7 @@ function App() {
         <section className="hero" id="top" aria-labelledby="hero-title" data-enter>
           <div className="page-wrap hero-inner">
             <div className="hero-copy" data-enter>
-              <p className="hero-kicker"><span className="live-dot" /> AURELIA LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
+              <p className="hero-kicker"><span className="live-dot" /> VELTISYS LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
               <h1 id="hero-title" data-enter-title>A clearer way to keep learning.</h1>
               <p className="hero-lead">
                 Your courses, recorded lessons, assessments, and progress — together in one calm, connected learning space.
@@ -552,22 +722,24 @@ function App() {
               <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
             </div>
 
-            <div className="hero-dashboard-wrap" data-enter>
-              <div className="hero-glow" aria-hidden="true" />
-              <div className="hero-dashboard hero-site-reel">
-                {reducedMotion ? (
-                  <img src="/videos/lms-scroll-poster.jpg" alt="" />
-                ) : (
-                  <video autoPlay muted loop playsInline preload="metadata" poster="/videos/lms-scroll-poster.jpg" aria-hidden="true" tabIndex={-1}>
-                    <source src="/videos/lms-scroll-preview.mp4" type="video/mp4" />
-                  </video>
-                )}
+            {!isHeroPreview && (
+              <div className="hero-dashboard-wrap" data-enter>
+                <div className="hero-glow" aria-hidden="true" />
+                <div className="hero-dashboard hero-preview">
+                  <iframe
+                    title="Live Veltisys LMS website preview"
+                    src="/?hero-preview=1"
+                    loading="eager"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
         <CareerScrollStory />
+
+        <EditorialOverview />
 
         <section className="portal-benefits" aria-label="Portal features">
           <div className="page-wrap benefits-row">
@@ -586,7 +758,7 @@ function App() {
               <h2 id="experience-title">Everything for your next lesson is already in reach.</h2>
               <p>
                 Move from a recorded class to a quick assessment and back to your course without losing your place.
-                Aurelia keeps the important parts of learning connected.
+                Veltisys keeps the important parts of learning connected.
               </p>
               <a className="text-link" href="#how-it-works">See how it works <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
@@ -605,7 +777,7 @@ function App() {
                 <span className="eyebrow">The course library</span>
                 <h2 id="courses-title">Choose a skill. Start with one lesson.</h2>
               </div>
-              <p>Explore a few example learning paths in the Aurelia portal preview.</p>
+              <p>Explore a few example learning paths in the Veltisys portal preview.</p>
             </div>
             <div className="course-filters" role="group" aria-label="Filter courses">
               {courseCategories.map((category) => (
@@ -632,6 +804,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <LearningAnalytics />
 
         <section className="path-section" id="how-it-works" aria-labelledby="path-title">
           <div className="page-wrap journey-layout">
@@ -670,6 +844,8 @@ function App() {
           </div>
         </section>
 
+        <StudentStories />
+
         <section className="closing-section" id="contact" aria-labelledby="closing-title">
           <div className="page-wrap closing-inner">
             <div className="closing-art" aria-hidden="true">
@@ -698,7 +874,7 @@ function App() {
           <a className="footer-top" href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
         <div className="page-wrap footer-bottom">
-          <span>© {currentYear} Aurelia Learning Portal</span>
+          <span>© {currentYear} Veltisys Learning Portal</span>
           <span>Photos & lesson preview: Unsplash and Pexels</span>
         </div>
       </footer>
@@ -716,7 +892,7 @@ function App() {
         }}
       >
         <div className="lesson-dialog__header">
-          <div><span className="eyebrow">Aurelia lesson preview</span><h2 id="lesson-dialog-title">A recorded class, on your time.</h2></div>
+          <div><span className="eyebrow">Veltisys lesson preview</span><h2 id="lesson-dialog-title">A recorded class, on your time.</h2></div>
           <button className="dialog-close" type="button" aria-label="Close lesson preview" onClick={closeVideo}><X size={20} aria-hidden="true" /></button>
         </div>
         <video ref={videoRef} controls playsInline preload="none" poster="/images/lesson-preview.webp">

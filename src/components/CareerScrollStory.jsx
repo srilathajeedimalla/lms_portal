@@ -1,199 +1,129 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BookOpen, Code2, Award, Briefcase, Sparkles } from 'lucide-react';
+import { Award, BookOpen, Briefcase, Code2, Sparkles } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STAGES = [
   {
-    step: '01',
-    role: 'Curious Student',
-    title: 'Starting With Fundamentals',
-    description:
-      'You arrive with ambition and curiosity—building your foundation in Python, core logic, and structured problem solving.',
-    badge: 'Foundation Track',
+    number: '01',
+    role: 'Curious student',
+    title: 'Build the fundamentals',
+    description: 'Start with Python, core logic, and structured problem solving.',
+    badge: 'Foundation track',
     icon: BookOpen,
-    color: '#287A70',
   },
   {
-    step: '02',
-    role: 'Hands-On Builder',
-    title: 'Shipping Real Projects',
-    description:
-      'Through Full Stack, AI & Machine Learning, and Cloud labs, theory turns into deployed applications and a live GitHub portfolio.',
-    badge: 'Studio Projects',
+    number: '02',
+    role: 'Hands-on learner',
+    title: 'Turn lessons into projects',
+    description: 'Practice full-stack, AI, and cloud concepts through guided labs.',
+    badge: 'Studio projects',
     icon: Code2,
-    color: '#D85D3F',
   },
   {
-    step: '03',
-    role: 'Interview-Ready Graduate',
-    title: 'Mastering Technical Panels',
-    description:
-      '1-on-1 mock interviews, executive communication coaching, and architecture reviews sharpen your confidence.',
-    badge: 'Career Readiness',
+    number: '03',
+    role: 'Interview-ready graduate',
+    title: 'Strengthen your readiness',
+    description: 'Use mock interviews, feedback, and portfolio reviews to prepare.',
+    badge: 'Career readiness',
     icon: Award,
-    color: '#A9422C',
   },
   {
-    step: '04',
-    role: 'Professional Employee',
-    title: 'Leading in Global Teams',
-    description:
-      'You step into your new role—equipped with production skills, industry mentorship, and measurable career growth.',
-    badge: 'Hired & Thriving',
+    number: '04',
+    role: 'Professional employee',
+    title: 'Apply skills with confidence',
+    description: 'Bring your project experience into a professional team and keep growing.',
+    badge: 'Illustrative career path',
     icon: Briefcase,
-    color: '#172D35',
   },
 ];
 
-function drawScrollCinema(ctx, width, height, p) {
-  ctx.clearRect(0, 0, width, height);
-
-  // Editorial paper background that follows the LMS palette
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#FFF8F3');
-  bg.addColorStop(0.55, '#F4DED6');
-  bg.addColorStop(1, '#DCECE6');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
-
-  const cx = width / 2;
-  const cy = height / 2;
-
-  // Expanding orbital rings (PaperDrops / ContraLabs feel)
-  for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, 70 + i * 42 + Math.sin(p * Math.PI * 2 + i) * 6, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(40, 122, 112, ${0.18 - i * 0.035})`;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-
-  // Floating Paper-Drop Skill Cards
-  const tags = ['Python', 'React & TS', 'AI / ML', 'Cloud', 'Hired!'];
-  tags.forEach((tag, i) => {
-    const angle = p * Math.PI * 1.5 + (i * Math.PI * 2) / tags.length;
-    const radius = 115 + Math.sin(p * Math.PI + i) * 14;
-    const tx = cx + Math.cos(angle) * radius;
-    const ty = cy + Math.sin(angle) * (radius * 0.58);
-
-    ctx.save();
-    ctx.translate(tx, ty);
-    ctx.rotate(Math.sin(p * 4 + i) * 0.08);
-    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#172D35' : '#FFF9F5';
-    ctx.shadowColor = 'rgba(23, 45, 53, 0.12)';
-    ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.roundRect(-38, -14, 76, 28, 14);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = i === tags.length - 1 && p > 0.72 ? '#F4DED6' : '#172D35';
-    ctx.font = '600 11px "DM Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(tag, 0, 1);
-    ctx.restore();
-  });
-
-  // Central Character Morph: Student -> Professional Employee
-  ctx.save();
-  ctx.translate(cx, cy + 8);
-
-  // Shoulders / Attire morphs from casual hoodie (#38BDF8) to tailored blazer (#0B1F3A)
-  const isPro = p > 0.55;
-  ctx.fillStyle = isPro ? '#172D35' : '#287A70';
-  ctx.beginPath();
-  ctx.roundRect(-42, 16, 84, 52, [24, 24, 8, 8]);
-  ctx.fill();
-
-  // Tie / Collar accent when Professional
-  if (isPro) {
-    ctx.fillStyle = '#D85D3F';
-    ctx.beginPath();
-    ctx.moveTo(0, 18);
-    ctx.lineTo(-6, 46);
-    ctx.lineTo(0, 56);
-    ctx.lineTo(6, 46);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // Head
-  ctx.fillStyle = '#DDB783';
-  ctx.beginPath();
-  ctx.arc(0, -10, 24, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Graduation / Achievement Halo at 100%
-  if (p > 0.75) {
-    ctx.strokeStyle = '#D85D3F';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(0, -10, 32, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
 export function CareerScrollStory() {
   const sectionRef = useRef(null);
-  const canvasRef = useRef(null);
-  const [activeStage, setActiveStage] = useState(0);
+  const videoRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    drawScrollCinema(ctx, rect.width, rect.height, progress);
-  }, [progress]);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current) return undefined;
 
-    const ctx = gsap.context(() => {
+    const context = gsap.context(() => {
+      const section = sectionRef.current;
+      const video = videoRef.current;
+      const chapters = gsap.utils.toArray('[data-career-stage]', section);
+
       gsap.fromTo(
-        sectionRef.current.querySelectorAll('[data-career-reveal]'),
-        { y: 28, autoAlpha: 0 },
+        '[data-career-reveal]',
+        { y: 24, autoAlpha: 0 },
         {
           y: 0,
           autoAlpha: 1,
           duration: 0.7,
-          stagger: 0.12,
+          stagger: 0.1,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 82%',
-            once: true,
-          },
+          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
         },
       );
 
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 25%',
-        end: 'bottom 75%',
-        scrub: 0.5,
-        onUpdate: (self) => {
-          setProgress(self.progress);
-          const idx = Math.min(STAGES.length - 1, Math.floor(self.progress * STAGES.length));
-          setActiveStage(idx);
+      const updateStage = (index) => {
+        chapters.forEach((chapter, chapterIndex) => {
+          chapter.classList.toggle('is-active', chapterIndex === index);
+          if (chapterIndex === index) chapter.setAttribute('aria-current', 'step');
+          else chapter.removeAttribute('aria-current');
+        });
+      };
+
+      const trigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top 45%',
+        end: 'bottom 55%',
+        scrub: 0.55,
+        onUpdate: (instance) => {
+          setProgress(instance.progress);
+          const next = Math.min(STAGES.length - 1, Math.floor(instance.progress * STAGES.length));
+          updateStage(next);
+
+          if (video && video.readyState >= 2 && Number.isFinite(video.duration)) {
+            const target = Math.min(video.duration - 0.04, instance.progress * video.duration);
+            if (Math.abs(video.currentTime - target) > 0.035) video.currentTime = target;
+          }
         },
       });
+
+      const loadVideo = () => {
+        if (video && video.preload !== 'auto') {
+          video.preload = 'auto';
+          video.load();
+        }
+      };
+      const loadTrigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top bottom+=220',
+        once: true,
+        onEnter: loadVideo,
+      });
+
+      updateStage(0);
+      trigger.update();
+      return () => loadTrigger.kill();
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+    return () => context.revert();
+  }, [reducedMotion]);
 
+  const activeStage = Math.min(STAGES.length - 1, Math.floor(progress * STAGES.length));
   const current = STAGES[activeStage];
   const Icon = current.icon;
 
@@ -201,175 +131,79 @@ export function CareerScrollStory() {
     <section
       ref={sectionRef}
       id="career-transformation"
-      aria-label="Student to Professional Employee Scroll Journey"
-      style={{
-        paddingBlock: 'clamp(56px, 8vw, 96px)',
-        background: 'var(--paper, #FFF8F3)',
-        borderTop: '1px solid var(--line, #D8D3C7)',
-        borderBottom: '1px solid var(--line, #D8D3C7)',
-      }}
+      className="career-transformation"
+      aria-labelledby="career-transformation-title"
     >
       <div className="page-wrap">
-        <div data-career-reveal style={{ textAlign: 'center', maxWidth: '680px', marginInline: 'auto', marginBottom: '40px' }}>
-          <p className="eyebrow" style={{ marginBottom: '10px' }}>
-            SCROLL-DRIVEN TRANSFORMATION
-          </p>
-          <h2
-            style={{
-              fontFamily: "'Manrope', 'DM Sans', sans-serif",
-              fontSize: 'clamp(28px, 4vw, 46px)',
-              lineHeight: 1.12,
-              color: 'var(--ink, #172D35)',
-              margin: 0,
-            }}
-          >
-            From Student to Professional Employee
-          </h2>
-          <p style={{ marginTop: '14px', color: 'var(--body, #536368)', fontSize: '15px', lineHeight: 1.7 }}>
-            Scroll through the four milestones that turn classroom curiosity into a high-impact
-            technology career.
+        <div className="career-transformation__heading" data-career-reveal>
+          <span className="eyebrow">Student to professional · illustrative path</span>
+          <h2 id="career-transformation-title">Watch skills become real-world confidence.</h2>
+          <p>
+            Follow an illustrative learning path from first lesson to professional work.
+            Course completion supports growth, but employment depends on each learner’s goals and opportunities.
           </p>
         </div>
 
-        {/* Scroll Progress Track */}
-        <div
-          data-career-reveal
-          style={{
-            height: '4px',
-            width: '100%',
-            background: '#DDD5CF',
-            borderRadius: '999px',
-            overflow: 'hidden',
-            marginBottom: '36px',
-          }}
-        >
-          <div
-            data-career-reveal
-            style={{
-              height: '100%',
-              width: `${Math.max(8, progress * 100)}%`,
-              background: 'linear-gradient(90deg, #287A70, #D85D3F, #172D35)',
-              transition: 'width 0.15s ease-out',
-            }}
-          />
+        <div className="career-transformation__progress" data-career-reveal aria-hidden="true">
+          <span style={{ transform: `scaleX(${progress})` }} />
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '32px',
-            alignItems: 'center',
-          }}
-        >
-          {/* Left: Scroll-Scrubbed Canvas Video + Stage Info */}
-          <div
-            style={{
-              position: 'relative',
-              borderRadius: '28px',
-              overflow: 'hidden',
-              background: '#FFF9F5',
-              border: '1px solid #D8D3C7',
-              boxShadow: '0 24px 60px rgba(23, 45, 53, 0.12)',
-            }}
-          >
-            <canvas
-              ref={canvasRef}
-              style={{ width: '100%', height: '270px', display: 'block' }}
-            />
-            <div style={{ padding: '24px 28px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '5px 12px',
-                    borderRadius: '999px',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    background: '#F4DED6',
-                    color: '#A9422C',
-                  }}
+        <div className="career-transformation__story">
+          <div className="career-transformation__media" data-career-reveal>
+            <div className="career-transformation__frame">
+              {reducedMotion ? (
+                <img src="/videos/student-to-professional-poster.jpg" alt="Illustrative learning journey from student to professional" />
+              ) : (
+                <video
+                  ref={videoRef}
+                  muted
+                  loop={false}
+                  playsInline
+                  preload="none"
+                  poster="/videos/student-to-professional-poster.jpg"
+                  aria-label="Illustrative student-to-professional course journey"
                 >
-                  <Sparkles size={13} />
-                  {current.badge}
-                </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#748078' }}>
-                  STAGE {current.step} / 04
-                </span>
+                  <source src="/videos/student-to-professional.mp4" type="video/mp4" />
+                </video>
+              )}
+              <span className="career-transformation__stamp">
+                <Sparkles size={13} aria-hidden="true" />
+                {current.badge}
+              </span>
+            </div>
+            <div className="career-transformation__current" aria-live="polite">
+              <span className="career-transformation__icon"><Icon size={19} aria-hidden="true" /></span>
+              <div>
+                <small>{current.role}</small>
+                <strong>{current.title}</strong>
               </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div
-                  style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '12px',
-                    background: current.color,
-                    color: '#ffffff',
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={20} />
-                </div>
-                <h3 style={{ margin: 0, fontSize: '21px', fontFamily: "'Manrope', 'DM Sans', sans-serif", color: '#172D35' }}>
-                  {current.title}
-                </h3>
-              </div>
-
-              <p style={{ margin: '12px 0 0', fontSize: '14px', lineHeight: 1.65, color: '#536368' }}>
-                {current.description}
-              </p>
             </div>
           </div>
 
-          {/* Right: 4-Step Editorial Cards */}
-          <div data-career-reveal style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            {STAGES.map((stage, idx) => {
-              const isActive = idx === activeStage;
+          <div className="career-transformation__chapters">
+            {STAGES.map((stage, index) => {
+              const StageIcon = stage.icon;
               return (
                 <button
-                  key={stage.step}
+                  className={`career-transformation__chapter${index === activeStage ? ' is-active' : ''}`}
+                  data-career-stage
+                  key={stage.number}
                   type="button"
+                  aria-current={index === activeStage ? 'step' : undefined}
                   onClick={() => {
-                    setActiveStage(idx);
-                    setProgress((idx + 0.5) / STAGES.length);
-                  }}
-                  style={{
-                    textAlign: 'left',
-                    padding: '18px 22px',
-                    borderRadius: '18px',
-                    border: isActive ? '1.5px solid #D85D3F' : '1px solid #D8D3C7',
-                    background: isActive ? '#FFF9F5' : 'rgba(255,249,245,0.65)',
-                    boxShadow: isActive ? '0 12px 30px rgba(216,93,63,0.14)' : 'none',
-                    cursor: 'pointer',
-                    transition: 'all 0.25s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '16px',
+                    setProgress((index + 0.5) / STAGES.length);
+                    if (videoRef.current && Number.isFinite(videoRef.current.duration)) {
+                      videoRef.current.currentTime = ((index + 0.5) / STAGES.length) * videoRef.current.duration;
+                    }
                   }}
                 >
+                  <span className="career-transformation__chapter-number">{stage.number}</span>
+                  <span className="career-transformation__chapter-icon"><StageIcon size={18} aria-hidden="true" /></span>
                   <div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: isActive ? '#A9422C' : '#748078' }}>
-                      {stage.step} · {stage.role}
-                    </span>
-                    <div style={{ fontSize: '16px', fontWeight: 600, color: '#172D35', marginTop: '2px' }}>
-                      {stage.title}
-                    </div>
+                    <small>{stage.role}</small>
+                    <h3>{stage.title}</h3>
+                    <p>{stage.description}</p>
                   </div>
-                  <span
-                    style={{
-                      width: '10px',
-                      height: '10px',
-                      borderRadius: '50%',
-                      background: isActive ? '#D85D3F' : '#C9C1BA',
-                      flexShrink: 0,
-                    }}
-                  />
                 </button>
               );
             })}
