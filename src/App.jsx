@@ -732,6 +732,31 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const hero = pageRef.current?.querySelector('.hero')
+    const heroCopy = hero?.querySelector('.hero-copy')
+    const heroImage = hero?.querySelector('.hero-journey-art')
+    if (!hero || !heroCopy || !heroImage || reducedMotion) return undefined
+
+    heroCopy.classList.remove('is-content-revealed')
+    heroImage.classList.remove('is-image-revealed')
+
+    const reveal = () => {
+      heroImage.classList.add('is-image-revealed')
+      window.setTimeout(() => heroCopy.classList.add('is-content-revealed'), 1050)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        reveal()
+        observer.disconnect()
+      }
+    }, { threshold: 0.38 })
+
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [reducedMotion])
+
+  useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
     if (videoOpen && !dialog.open) dialog.showModal()
@@ -810,20 +835,20 @@ function App() {
         <section className="hero" id="top" aria-labelledby="hero-title" data-enter>
           <div className="page-wrap hero-inner">
             <div className="hero-copy" data-enter>
-              <p className="hero-kicker"><span className="live-dot" /> VELTISYS LEARNING PORTAL</p>
-              <h1 id="hero-title" data-enter-title>Learn Smarter. Grow Faster.</h1>
-              <p className="hero-lead">
+              <p className="hero-kicker" data-hero-copy-item><span className="live-dot" /> VELTISYS LEARNING PORTAL</p>
+              <h1 id="hero-title" data-enter-title data-hero-copy-item>Learn Smarter. Grow Faster.</h1>
+              <p className="hero-lead" data-hero-copy-item>
                 Your learning journey starts here. Access courses, attend live classes, track your progress, and achieve your goals through one connected learning platform.
               </p>
-              <div className="hero-actions">
+              <div className="hero-actions" data-hero-copy-item>
                 <a className="button button--primary" href="#courses">Explore Courses <ArrowRight size={17} aria-hidden="true" /></a>
                 <a className="button button--secondary" href="#portal"><Play size={15} aria-hidden="true" /> Student Login</a>
               </div>
-              <div className="hero-trust">
+              <div className="hero-trust" data-hero-copy-item>
                 <span><Check size={14} aria-hidden="true" /> Pick up where you left off</span>
                 <span><Check size={14} aria-hidden="true" /> Learn at your own pace</span>
               </div>
-              <a className="hero-scroll" href="#experience"><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
+              <a className="hero-scroll" href="#experience" data-hero-copy-item><span>SCROLL TO EXPLORE</span><span className="hero-scroll__line" /></a>
             </div>
 
             {!isHeroPreview && (

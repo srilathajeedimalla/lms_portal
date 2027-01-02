@@ -569,7 +569,29 @@ svg { flex: 0 0 auto; }
   gap: clamp(34px,5.3vw,76px);
 }
 .hero-copy { max-width: 540px; padding-bottom: 18px; }
-html.m-enter .hero-copy[data-enter] { animation: hero-rise .72s both; }
+html.m-enter .hero-copy[data-enter] { opacity: 0; animation: none; }
+html.m-enter .hero-copy[data-enter].is-content-revealed { opacity: 1; }
+.hero-copy[data-enter] [data-hero-copy-item] {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(6px);
+  transition:
+    opacity 680ms cubic-bezier(.2,.8,.2,1),
+    transform 680ms cubic-bezier(.2,.8,.2,1),
+    filter 680ms cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item] {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item]:nth-child(2) { transition-delay: 110ms; }
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item]:nth-child(3) { transition-delay: 220ms; }
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item]:nth-child(4) { transition-delay: 330ms; }
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item]:nth-child(5) { transition-delay: 440ms; }
+.hero-copy[data-enter].is-content-revealed [data-hero-copy-item]:nth-child(6) { transition-delay: 550ms; }
 .hero-kicker { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--body); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
 .kicker-demo { margin-left: 2px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 8px; letter-spacing: .11em; }
@@ -662,6 +684,26 @@ html.m-enter .hero-dashboard-wrap[data-enter] { animation: hero-rise .9s .12s bo
   filter: saturate(1.06) contrast(1.01);
   pointer-events: none;
   animation: hero-art-arrive 1.15s cubic-bezier(.2,.7,.2,1) both, hero-art-float 7s 1.15s ease-in-out infinite;
+}
+
+.hero-journey-art {
+  opacity: 0;
+  transform: scale(.94);
+  animation: none;
+}
+
+.hero-journey-art.is-image-revealed {
+  opacity: 1;
+  transform: scale(1);
+  animation:
+    hero-cinematic-image 1.35s cubic-bezier(.2,.8,.2,1) both,
+    hero-art-float 7s 1.35s ease-in-out infinite;
+}
+
+@keyframes hero-cinematic-image {
+  0% { opacity: 0; transform: scale(.94) translateY(18px); filter: blur(8px); }
+  58% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
 }
 
 .hero-journey-art {
@@ -880,6 +922,15 @@ html.m-enter .hero-dashboard-wrap[data-enter] { animation: hero-rise .9s .12s bo
 @media (prefers-reduced-motion: reduce) {
   .hero-journey-art {
     animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-copy[data-enter] [data-hero-copy-item] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 
   .hero-journey::before,
