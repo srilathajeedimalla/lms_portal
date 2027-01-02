@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { CareerScrollStory } from './components/CareerScrollStory'
 import {
   ArrowRight,
@@ -223,6 +224,84 @@ function Brand() {
         <small>Learning Portal</small>
       </span>
     </a>
+  )
+}
+
+function CursorAura() {
+  const cursorRef = useRef(null)
+
+  useEffect(() => {
+    const cursor = cursorRef.current
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!cursor || preference.matches || !window.matchMedia('(pointer:fine)').matches) return undefined
+
+    let frame
+    let targetX = -100
+    let targetY = -100
+    let currentX = -100
+    let currentY = -100
+    let visible = false
+    let lastMove = 0
+
+    const move = (event) => {
+      targetX = event.clientX
+      targetY = event.clientY
+      visible = true
+      cursor.classList.add('is-visible')
+      lastMove = performance.now()
+      start()
+    }
+
+    const leave = () => {
+      visible = false
+      cursor.classList.remove('is-visible')
+    }
+
+    const animate = () => {
+      currentX += (targetX - currentX) * 0.16
+      currentY += (targetY - currentY) * 0.16
+      cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`
+      const settling = Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2
+      if (visible && performance.now() - lastMove < 1200) {
+        frame = window.requestAnimationFrame(animate)
+      } else if (settling) {
+        frame = window.requestAnimationFrame(animate)
+      }
+    }
+
+    const start = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(animate)
+    }
+
+    const overInteractive = (event) => {
+      const target = document.elementFromPoint(event.clientX, event.clientY) || event.target
+      const interactive = Boolean(target.closest('a, button, input, textarea, select, [role="button"]'))
+      const visual = Boolean(target.closest('img, svg, canvas, video, .hero-journey, .career-photo-film, .course-card, .portal-window'))
+      const content = Boolean(target.closest('h1, h2, h3, h4, p, article, img, svg, canvas, video, .course-card, .career-photo-film, .portal-window'))
+      cursor.classList.toggle('is-interactive', interactive)
+      cursor.classList.toggle('is-content', visual || content)
+    }
+
+    window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointermove', overInteractive, { passive: true })
+    document.addEventListener('pointerleave', leave)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointermove', start)
+      window.removeEventListener('pointermove', overInteractive)
+      document.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+
+  return createPortal(
+    <div className="cursor-aura" ref={cursorRef} aria-hidden="true">
+      <span />
+      <i />
+    </div>,
+    document.body,
   )
 }
 
@@ -696,6 +775,7 @@ function App() {
 
   return (
     <div className="site-shell" ref={pageRef}>
+      <CursorAura />
       {preloaderVisible && <PortalPreloader leaving={preloaderLeaving} />}
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="scroll-progress" aria-hidden="true">

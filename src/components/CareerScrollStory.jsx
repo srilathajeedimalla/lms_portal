@@ -151,62 +151,6 @@ export function CareerScrollStory() {
     return () => context.revert();
   }, [reducedMotion]);
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return undefined;
-
-    const section = sectionRef.current;
-    let frameId;
-    let userPaused = false;
-    let started = false;
-    let lastTime = 0;
-
-    const pause = () => {
-      userPaused = true;
-    };
-
-    const advance = (time) => {
-      if (!started || userPaused) return;
-      const rect = section.getBoundingClientRect();
-      const isInSection = rect.top <= 1 && rect.bottom > window.innerHeight;
-
-      if (isInSection) {
-        const elapsed = lastTime ? Math.min(32, time - lastTime) : 16;
-        window.scrollBy(0, elapsed * 0.16);
-        lastTime = time;
-      }
-
-      if (rect.bottom <= window.innerHeight + 2) {
-        started = false;
-        return;
-      }
-
-      frameId = window.requestAnimationFrame(advance);
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !started && !userPaused) {
-        started = true;
-        lastTime = 0;
-        frameId = window.requestAnimationFrame(advance);
-      }
-    }, { threshold: 0.55 });
-
-    section.addEventListener('wheel', pause, { passive: true });
-    section.addEventListener('touchstart', pause, { passive: true });
-    section.addEventListener('pointerdown', pause, { passive: true });
-    window.addEventListener('keydown', pause);
-    observer.observe(section);
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      observer.disconnect();
-      section.removeEventListener('wheel', pause);
-      section.removeEventListener('touchstart', pause);
-      section.removeEventListener('pointerdown', pause);
-      window.removeEventListener('keydown', pause);
-    };
-  }, [reducedMotion]);
-
   return (
     <section
       ref={sectionRef}
@@ -216,6 +160,7 @@ export function CareerScrollStory() {
     >
       <div className="career-transformation__sticky">
         <div className="career-transformation__glow" aria-hidden="true" />
+        <div className="career-transformation__scanline" aria-hidden="true" />
         <div className="career-transformation__topline">
           <span><Sparkles size={14} aria-hidden="true" /> Student career journey</span>
           <span>{String(activeStage + 1).padStart(2, '0')} / 06</span>
