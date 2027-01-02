@@ -38,6 +38,30 @@ const navigation = [
   ['About us', '#about'],
 ]
 
+function RandomLetterLink({ label, href, onClick }) {
+  const letters = label.split('')
+  return (
+    <a
+      className="random-letter-link"
+      href={href}
+      onClick={onClick}
+      aria-label={label}
+    >
+      <span aria-hidden="true">
+        {letters.map((letter, index) => (
+          <span
+            className="random-letter-link__letter"
+            key={`${letter}-${index}`}
+            style={{ '--letter-delay': `${index * 24}ms` }}
+          >
+            {letter === ' ' ? '\u00A0' : letter}
+          </span>
+        ))}
+      </span>
+    </a>
+  )
+}
+
 const overviewPillars = [
   {
     number: '01',
@@ -683,7 +707,7 @@ function App() {
           <Brand />
           <nav className={`primary-nav${menuOpen ? ' primary-nav--open' : ''}`} id="main-navigation" aria-label="Main navigation">
             {navigation.map(([label, href]) => (
-              <a key={href} href={href} onClick={closeMenu}>{label}</a>
+              <RandomLetterLink key={href} label={label} href={href} onClick={closeMenu} />
             ))}
           </nav>
           <div className="header-actions">
@@ -706,14 +730,14 @@ function App() {
         <section className="hero" id="top" aria-labelledby="hero-title" data-enter>
           <div className="page-wrap hero-inner">
             <div className="hero-copy" data-enter>
-              <p className="hero-kicker"><span className="live-dot" /> VELTISYS LEARNING PORTAL <span className="kicker-demo">SAMPLE</span></p>
-              <h1 id="hero-title" data-enter-title>A clearer way to keep learning.</h1>
+              <p className="hero-kicker"><span className="live-dot" /> VELTISYS LEARNING PORTAL</p>
+              <h1 id="hero-title" data-enter-title>Learn Smarter. Grow Faster.</h1>
               <p className="hero-lead">
-                Your courses, recorded lessons, assessments, and progress — together in one calm, connected learning space.
+                Your learning journey starts here. Access courses, attend live classes, track your progress, and achieve your goals through one connected learning platform.
               </p>
               <div className="hero-actions">
-                <a className="button button--primary" href="#courses">Explore courses <ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="button button--secondary" href="#portal"><Play size={15} aria-hidden="true" /> Open portal preview</a>
+                <a className="button button--primary" href="#courses">Explore Courses <ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="button button--secondary" href="#portal"><Play size={15} aria-hidden="true" /> Student Login</a>
               </div>
               <div className="hero-trust">
                 <span><Check size={14} aria-hidden="true" /> Pick up where you left off</span>
@@ -725,12 +749,17 @@ function App() {
             {!isHeroPreview && (
               <div className="hero-dashboard-wrap" data-enter>
                 <div className="hero-glow" aria-hidden="true" />
-                <div className="hero-dashboard hero-preview">
-                  <iframe
-                    title="Live Veltisys LMS website preview"
-                    src="/?hero-preview=1"
-                    loading="eager"
+                <div className="hero-dashboard hero-journey">
+                  <span className="hero-shader" aria-hidden="true" />
+                  <img
+                    className="hero-journey-art"
+                    src="/images/hero-student-journey.png"
+                    alt="A student learning online with live classes, assignments, quizzes, course progress and a certificate"
                   />
+                  <a className="hero-annotation hero-annotation--live" href="#experience" aria-label="Go to live class learning experience">Live class</a>
+                  <a className="hero-annotation hero-annotation--progress" href="#experience" aria-label="Go to course progress">Course progress</a>
+                  <a className="hero-annotation hero-annotation--quiz" href="#how-it-works" aria-label="Go to learning assessments">Quick quiz</a>
+                  <a className="hero-annotation hero-annotation--certificate" href="#about" aria-label="Go to learning achievements">Certificate</a>
                 </div>
               </div>
             )}

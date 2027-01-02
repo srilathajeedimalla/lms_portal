@@ -1,49 +1,84 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, BookOpen, Briefcase, Code2, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STAGES = [
   {
     number: '01',
-    role: 'Curious student',
-    title: 'Build the fundamentals',
-    description: 'Start with Python, core logic, and structured problem solving.',
-    badge: 'Foundation track',
-    icon: BookOpen,
+    title: 'Your Career Journey Starts Here.',
+    copy: 'Discover the right course for your future.',
+    image: '/images/career-discover.jpg',
+    annotation: 'Explore courses',
   },
   {
     number: '02',
-    role: 'Hands-on learner',
-    title: 'Turn lessons into projects',
-    description: 'Practice full-stack, AI, and cloud concepts through guided labs.',
-    badge: 'Studio projects',
-    icon: Code2,
+    title: 'Enroll in Your Future.',
+    copy: 'Choose your course and take the first step towards your career.',
+    image: '/images/career-enroll.jpg',
+    annotation: 'Enrollment confirmed',
   },
   {
     number: '03',
-    role: 'Interview-ready graduate',
-    title: 'Strengthen your readiness',
-    description: 'Use mock interviews, feedback, and portfolio reviews to prepare.',
-    badge: 'Career readiness',
-    icon: Award,
+    title: 'Learn More. Grow More.',
+    copy: 'Upgrade your skills through expert-led training and practical learning.',
+    image: '/images/career-learn.jpg',
+    annotation: '85% course progress',
   },
   {
     number: '04',
-    role: 'Professional employee',
-    title: 'Apply skills with confidence',
-    description: 'Bring your project experience into a professional team and keep growing.',
-    badge: 'Illustrative career path',
-    icon: Briefcase,
+    title: 'Turn Skills into Experience.',
+    copy: 'Build projects, test your knowledge and become industry-ready.',
+    image: '/images/career-project.jpg',
+    annotation: 'Project approved',
+  },
+  {
+    number: '05',
+    title: 'Prepare. Perform. Crack the Interview.',
+    copy: 'Build confidence and get ready for your next opportunity.',
+    image: '/images/career-interview.jpg',
+    annotation: 'Interview cleared',
+  },
+  {
+    number: '06',
+    title: 'Your Skills. Your Career. Your Success.',
+    copy: 'Turn your learning journey into a professional career.',
+    image: '/images/career-hired.jpg',
+    annotation: 'Offer accepted',
   },
 ];
 
+function CareerScene({ index }) {
+  return (
+    <div className="career-photo-film">
+      <div className="career-photo-film__frame">
+        <img src={STAGES[index].image} alt={STAGES[index].title} />
+        <span className="career-photo-film__shade" />
+        <span className="career-photo-film__timecode">CHAPTER {STAGES[index].number} · 00:{String(index * 12 + 8).padStart(2, '0')}</span>
+        <span className="career-photo-film__record"><i /> LIVE JOURNEY</span>
+        <span className="career-photo-film__annotation">
+          <i />
+          {STAGES[index].annotation}
+        </span>
+        <span className="career-photo-film__corner career-photo-film__corner--tl" />
+        <span className="career-photo-film__corner career-photo-film__corner--tr" />
+        <span className="career-photo-film__corner career-photo-film__corner--bl" />
+        <span className="career-photo-film__corner career-photo-film__corner--br" />
+      </div>
+      <div className="career-photo-film__timeline" aria-hidden="true">
+        {STAGES.map((stage, stageIndex) => (
+          <span className={stageIndex === index ? 'is-current' : ''} key={stage.number} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function CareerScrollStory() {
   const sectionRef = useRef(null);
-  const videoRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -61,71 +96,116 @@ export function CareerScrollStory() {
 
     const context = gsap.context(() => {
       const section = sectionRef.current;
-      const video = videoRef.current;
-      const chapters = gsap.utils.toArray('[data-career-stage]', section);
+      const visuals = gsap.utils.toArray('[data-career-visual]', section);
+      const copy = gsap.utils.toArray('[data-career-copy]', section);
+      const stages = copy;
 
-      gsap.fromTo(
-        '[data-career-reveal]',
-        { y: 24, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
-        },
-      );
+      gsap.set(stages, { autoAlpha: 0, y: 24 });
+      gsap.set(visuals, { autoAlpha: 0, scale: 0.94, y: 18 });
+      gsap.set(copy, { autoAlpha: 0, y: 24 });
+      gsap.set(stages[0], { autoAlpha: 1, y: 0 });
+      gsap.set(visuals[0], { autoAlpha: 1, scale: 1, y: 0 });
+      gsap.set(copy[0], { autoAlpha: 1, y: 0 });
 
-      const updateStage = (index) => {
-        chapters.forEach((chapter, chapterIndex) => {
-          chapter.classList.toggle('is-active', chapterIndex === index);
-          if (chapterIndex === index) chapter.setAttribute('aria-current', 'step');
-          else chapter.removeAttribute('aria-current');
-        });
-      };
-
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 45%',
-        end: 'bottom 55%',
-        scrub: 0.55,
-        onUpdate: (instance) => {
-          setProgress(instance.progress);
-          const next = Math.min(STAGES.length - 1, Math.floor(instance.progress * STAGES.length));
-          updateStage(next);
-
-          if (video && video.readyState >= 2 && Number.isFinite(video.duration)) {
-            const target = Math.min(video.duration - 0.04, instance.progress * video.duration);
-            if (Math.abs(video.currentTime - target) > 0.035) video.currentTime = target;
-          }
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=560%',
+          scrub: 0.7,
+          pin: '.career-transformation__sticky',
+          pinSpacing: true,
+          invalidateOnRefresh: true,
+          onUpdate: (instance) => {
+            setActiveStage(Math.min(STAGES.length - 1, Math.floor(instance.progress * STAGES.length)));
+          },
         },
       });
 
-      const loadVideo = () => {
-        if (video && video.preload !== 'auto') {
-          video.preload = 'auto';
-          video.load();
+      stages.forEach((stage, index) => {
+        const visual = visuals[index];
+        const text = copy[index];
+        const at = index * 0.92;
+
+        if (index > 0) timeline.to(stages[index - 1], { autoAlpha: 0, y: -18, duration: 0.24 }, at);
+        if (index > 0) timeline.to(visuals[index - 1], { autoAlpha: 0, scale: 1.03, duration: 0.24 }, at);
+        if (index > 0) timeline.to(copy[index - 1], { autoAlpha: 0, y: -18, duration: 0.24 }, at);
+
+        timeline.to(stage, { autoAlpha: 1, y: 0, duration: 0.34 }, at + 0.12);
+        timeline.to(visual, { autoAlpha: 1, scale: 1, y: 0, duration: 0.34 }, at + 0.12);
+        timeline.to(text, { autoAlpha: 1, y: 0, duration: 0.34 }, at + 0.12);
+
+        if (index < STAGES.length - 1) {
+          timeline.add(() => {}, at + 0.46);
         }
-      };
-      const loadTrigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top bottom+=220',
-        once: true,
-        onEnter: loadVideo,
       });
 
-      updateStage(0);
-      trigger.update();
-      return () => loadTrigger.kill();
+      timeline.fromTo(
+        '.career-transformation__progress-fill',
+        { scaleX: 0 },
+        { scaleX: 1, duration: timeline.duration(), ease: 'none' },
+        0,
+      );
     }, sectionRef);
 
     return () => context.revert();
   }, [reducedMotion]);
 
-  const activeStage = Math.min(STAGES.length - 1, Math.floor(progress * STAGES.length));
-  const current = STAGES[activeStage];
-  const Icon = current.icon;
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return undefined;
+
+    const section = sectionRef.current;
+    let frameId;
+    let userPaused = false;
+    let started = false;
+    let lastTime = 0;
+
+    const pause = () => {
+      userPaused = true;
+    };
+
+    const advance = (time) => {
+      if (!started || userPaused) return;
+      const rect = section.getBoundingClientRect();
+      const isInSection = rect.top <= 1 && rect.bottom > window.innerHeight;
+
+      if (isInSection) {
+        const elapsed = lastTime ? Math.min(32, time - lastTime) : 16;
+        window.scrollBy(0, elapsed * 0.16);
+        lastTime = time;
+      }
+
+      if (rect.bottom <= window.innerHeight + 2) {
+        started = false;
+        return;
+      }
+
+      frameId = window.requestAnimationFrame(advance);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started && !userPaused) {
+        started = true;
+        lastTime = 0;
+        frameId = window.requestAnimationFrame(advance);
+      }
+    }, { threshold: 0.55 });
+
+    section.addEventListener('wheel', pause, { passive: true });
+    section.addEventListener('touchstart', pause, { passive: true });
+    section.addEventListener('pointerdown', pause, { passive: true });
+    window.addEventListener('keydown', pause);
+    observer.observe(section);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+      section.removeEventListener('wheel', pause);
+      section.removeEventListener('touchstart', pause);
+      section.removeEventListener('pointerdown', pause);
+      window.removeEventListener('keydown', pause);
+    };
+  }, [reducedMotion]);
 
   return (
     <section
@@ -134,80 +214,52 @@ export function CareerScrollStory() {
       className="career-transformation"
       aria-labelledby="career-transformation-title"
     >
-      <div className="page-wrap">
-        <div className="career-transformation__heading" data-career-reveal>
-          <span className="eyebrow">Student to professional · illustrative path</span>
-          <h2 id="career-transformation-title">Watch skills become real-world confidence.</h2>
-          <p>
-            Follow an illustrative learning path from first lesson to professional work.
-            Course completion supports growth, but employment depends on each learner’s goals and opportunities.
-          </p>
+      <div className="career-transformation__sticky">
+        <div className="career-transformation__glow" aria-hidden="true" />
+        <div className="career-transformation__topline">
+          <span><Sparkles size={14} aria-hidden="true" /> Student career journey</span>
+          <span>{String(activeStage + 1).padStart(2, '0')} / 06</span>
         </div>
 
-        <div className="career-transformation__progress" data-career-reveal aria-hidden="true">
-          <span style={{ transform: `scaleX(${progress})` }} />
-        </div>
-
-        <div className="career-transformation__story">
-          <div className="career-transformation__media" data-career-reveal>
-            <div className="career-transformation__frame">
-              {reducedMotion ? (
-                <img src="/videos/student-to-professional-poster.jpg" alt="Illustrative learning journey from student to professional" />
-              ) : (
-                <video
-                  ref={videoRef}
-                  muted
-                  loop={false}
-                  playsInline
-                  preload="none"
-                  poster="/videos/student-to-professional-poster.jpg"
-                  aria-label="Illustrative student-to-professional course journey"
-                >
-                  <source src="/videos/student-to-professional.mp4" type="video/mp4" />
-                </video>
-              )}
-              <span className="career-transformation__stamp">
-                <Sparkles size={13} aria-hidden="true" />
-                {current.badge}
-              </span>
-            </div>
-            <div className="career-transformation__current" aria-live="polite">
-              <span className="career-transformation__icon"><Icon size={19} aria-hidden="true" /></span>
-              <div>
-                <small>{current.role}</small>
-                <strong>{current.title}</strong>
+        <div className="career-transformation__canvas">
+          <div className="career-transformation__copy-layer" aria-live="polite">
+            {STAGES.map((stage, index) => (
+              <div
+                className="career-transformation__copy"
+                data-career-copy
+                key={stage.number}
+                aria-hidden={index !== activeStage}
+              >
+                <span className="career-transformation__stage-number">{stage.number}</span>
+                <h2 id={index === 0 ? 'career-transformation-title' : undefined}>{stage.title}</h2>
+                <p>{stage.copy}</p>
               </div>
-            </div>
+            ))}
           </div>
 
-          <div className="career-transformation__chapters">
+          <div className="career-transformation__visual-layer" aria-hidden="true">
             {STAGES.map((stage, index) => {
-              const StageIcon = stage.icon;
               return (
-                <button
-                  className={`career-transformation__chapter${index === activeStage ? ' is-active' : ''}`}
-                  data-career-stage
-                  key={stage.number}
-                  type="button"
-                  aria-current={index === activeStage ? 'step' : undefined}
-                  onClick={() => {
-                    setProgress((index + 0.5) / STAGES.length);
-                    if (videoRef.current && Number.isFinite(videoRef.current.duration)) {
-                      videoRef.current.currentTime = ((index + 0.5) / STAGES.length) * videoRef.current.duration;
-                    }
-                  }}
-                >
-                  <span className="career-transformation__chapter-number">{stage.number}</span>
-                  <span className="career-transformation__chapter-icon"><StageIcon size={18} aria-hidden="true" /></span>
-                  <div>
-                    <small>{stage.role}</small>
-                    <h3>{stage.title}</h3>
-                    <p>{stage.description}</p>
-                  </div>
-                </button>
+                <div className={`career-transformation__visual career-transformation__visual--${index + 1}`} data-career-visual key={stage.number}>
+                  <CareerScene index={index} />
+                </div>
               );
             })}
           </div>
+        </div>
+
+        <div className="career-transformation__footer">
+          <div className="career-transformation__steps" aria-label="Career transformation stages">
+            {STAGES.map((stage, index) => (
+              <span className={index === activeStage ? 'is-active' : ''} key={stage.number}>
+                {stage.number}
+              </span>
+            ))}
+          </div>
+          <p>{activeStage === STAGES.length - 1 ? 'Enroll Today. Upskill Tomorrow. Get Hired for Your Future.' : 'Scroll to move forward · Scroll up to revisit'}</p>
+        </div>
+        <div className="career-transformation__progress" aria-hidden="true">
+          <span className="career-transformation__progress-fill" />
         </div>
       </div>
     </section>
